@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chang Ho Yu | Product / Process Integration Engineer · Semiconductor & Silicon Photonics</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --sidebar-bg: #e7edf6;
+      --border: #bfcede;
+      --accent: #1a3a5c;
+      --accent2: #2662a8;
+      --accent-hover: #112844;
+      --accent-light: #dae8f7;
+      --text: #18243a;
+      --muted: #52667e;
+      --tag-bg: #cfe0f5;
+      --tag-color: #1a3a5c;
+      --card-bg: #ffffff;
+      --footer-bg: #e3ecf6;
+      --success: #1e6e3b;
+      --success-bg: #e7f5ee;
+      --success-border: #9fd4b4;
+      --gold: #b07a00;
+      --photon: #7c3aed;
+      --photon-light: #ede9fe;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: 54px;
+      background: rgba(243,246,251,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center;
+      padding: 0 28px; z-index: 200; gap: 18px;
+    }
+    nav .nav-brand { font-weight: 800; font-size: 0.95rem; color: var(--accent); margin-right: auto; letter-spacing: -0.3px; }
+    nav .nav-target {
+      font-size: 0.73rem; color: var(--accent2); font-weight: 700;
+      background: var(--accent-light); padding: 3px 10px;
+      border-radius: 10px; border: 1px solid var(--border);
+    }
+    nav a {
+      text-decoration: none; color: var(--muted);
+      font-size: 0.83rem; font-weight: 500;
+      position: relative; padding-bottom: 2px; transition: color 0.2s;
+      white-space: nowrap;
+    }
+    nav a::after {
+      content: ''; position: absolute; bottom: -2px; left: 0; right: 0;
+      height: 2px; background: var(--accent); transform: scaleX(0);
+      transition: transform 0.2s ease; border-radius: 2px;
+    }
+    nav a:hover { color: var(--accent); }
+    nav a:hover::after { transform: scaleX(1); }
+
+    /* ── LANG TOGGLE ── */
+    .lang-btn {
+      padding: 4px 13px; border-radius: 8px;
+      border: 1.5px solid var(--accent);
+      background: white; color: var(--accent);
+      font-size: 0.76rem; font-weight: 800;
+      cursor: pointer; transition: all 0.18s;
+      letter-spacing: 0.02em; flex-shrink: 0;
+    }
+    .lang-btn:hover { background: var(--accent); color: white; }
+
+    /* ── LAYOUT ── */
+    .layout { display: flex; max-width: 1040px; margin: 54px auto 0; min-height: calc(100vh - 54px); }
+
+    /* ── SIDEBAR ── */
+    aside {
+      width: 256px; flex-shrink: 0;
+      background: var(--sidebar-bg); border-right: 1px solid var(--border);
+      padding: 34px 20px; position: sticky; top: 54px;
+      height: calc(100vh - 54px); overflow-y: auto;
+    }
+    .avatar-wrap {
+      width: 124px; height: 124px; border-radius: 50%;
+      margin: 0 auto 14px; overflow: hidden;
+      border: 3px solid var(--accent);
+      box-shadow: 0 4px 16px rgba(26,58,92,0.2);
+    }
+    .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+    .sidebar-name { text-align: center; font-size: 1.05rem; font-weight: 800; color: var(--text); margin-bottom: 2px; }
+    .sidebar-name-zh { text-align: center; font-size: 0.88rem; color: var(--muted); margin-bottom: 10px; }
+    .sidebar-tagline {
+      text-align: center; font-size: 0.72rem; color: var(--muted);
+      line-height: 1.6; margin-bottom: 18px; padding: 8px 10px;
+      background: var(--accent-light); border-radius: 8px; font-style: italic;
+    }
+    .photon-badge {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--photon-light); border: 1px solid var(--photon);
+      border-radius: 8px; padding: 7px 10px; margin-bottom: 14px;
+      font-size: 0.73rem; color: var(--photon); font-weight: 700; line-height: 1.4;
+    }
+    .sidebar-divider { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
+    .sidebar-section-title { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .sidebar-info-item { display: flex; align-items: flex-start; gap: 8px; font-size: 0.78rem; color: var(--text); margin-bottom: 7px; }
+    .sidebar-info-item .icon { font-size: 0.85rem; flex-shrink: 0; margin-top: 1px; }
+    .sidebar-info-item a { color: var(--accent); text-decoration: none; word-break: break-all; }
+    .sidebar-info-item a:hover { text-decoration: underline; }
+    .skill-tag { display: inline-block; background: var(--tag-bg); color: var(--tag-color); font-size: 0.68rem; font-weight: 600; padding: 3px 8px; border-radius: 12px; margin: 2px 2px; }
+    .skill-tag.hot { background: var(--photon-light); color: var(--photon); border: 1px solid var(--photon); }
+
+    /* ── MAIN ── */
+    main { flex: 1; padding: 44px 44px 64px; min-width: 0; }
+    section { margin-bottom: 52px; }
+    h2.section-title {
+      font-size: 1.1rem; font-weight: 800; color: var(--accent);
+      border-bottom: 2px solid var(--border); padding-bottom: 8px;
+      margin-bottom: 22px; display: flex; align-items: center; gap: 8px;
+    }
+
+    /* ── BIO ── */
+    .bio-greeting { font-size: 1.65rem; font-weight: 800; color: var(--text); margin-bottom: 14px; letter-spacing: -0.5px; line-height: 1.2; }
+    .bio-text { font-size: 0.91rem; color: var(--text); line-height: 1.85; margin-bottom: 14px; }
+    .highlight-row { display: flex; gap: 11px; flex-wrap: wrap; margin-top: 18px; }
+    .highlight-card {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px 16px; flex: 1; min-width: 124px; text-align: center;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .highlight-card:hover { box-shadow: 0 6px 20px rgba(26,58,92,0.12); transform: translateY(-2px); }
+    .highlight-card.hot { border-color: var(--photon); border-width: 1.5px; }
+    .highlight-card .number { font-size: 1.35rem; font-weight: 800; color: var(--accent); }
+    .highlight-card.hot .number { color: var(--photon); }
+    .highlight-card .label { font-size: 0.7rem; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+
+    /* ── PHOTONICS BANNER ── */
+    .photon-banner {
+      background: linear-gradient(135deg, #1a1042 0%, #2d1b69 60%, #1a3a5c 100%);
+      border-radius: 14px; padding: 22px 26px; margin-bottom: 26px;
+      color: white; position: relative; overflow: hidden;
+    }
+    .photon-banner::before {
+      content: '';
+      position: absolute; top: -40px; right: -40px;
+      width: 160px; height: 160px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,58,237,0.3) 0%, transparent 70%);
+    }
+    .photon-banner-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(200,180,255,0.9); margin-bottom: 6px; }
+    .photon-banner-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 8px; line-height: 1.3; }
+    .photon-banner-sub { font-size: 0.82rem; color: rgba(255,255,255,0.8); line-height: 1.65; }
+    .photon-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .photon-pill { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 3px 10px; font-size: 0.7rem; font-weight: 600; color: rgba(255,255,255,0.9); }
+
+    /* ── ROLE TABS ── */
+    .role-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+    .role-tab {
+      background: var(--card-bg); border: 1.5px solid var(--border); border-radius: 10px;
+      padding: 14px 16px; transition: all 0.2s;
+    }
+    .role-tab.active { border-color: var(--accent2); background: var(--accent-light); }
+    .role-tab-title { font-size: 0.85rem; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
+    .role-tab-sub { font-size: 0.74rem; color: var(--muted); line-height: 1.5; }
+
+    /* ── COMP TABLE ── */
+    .comp-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    .comp-table th { background: var(--accent); color: white; padding: 9px 14px; text-align: left; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; }
+    .comp-table th:first-child { border-radius: 8px 0 0 0; }
+    .comp-table th:last-child  { border-radius: 0 8px 0 0; }
+    .comp-table td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.5; }
+    .comp-table tr:last-child td { border-bottom: none; }
+    .comp-table tr:nth-child(even) td { background: var(--accent-light); }
+    .comp-check { color: var(--success); font-weight: 700; font-size: 0.8rem; white-space: nowrap; }
+    .comp-direct { color: var(--photon); font-weight: 700; font-size: 0.8rem; white-space: nowrap; }
+
+    /* ── PROJECT CARDS ── */
+    .project-card {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px;
+      padding: 24px 26px; margin-bottom: 24px; transition: box-shadow 0.2s; overflow: hidden;
+    }
+    .project-card:hover { box-shadow: 0 6px 24px rgba(26,58,92,0.1); }
+    .project-card.featured { border-color: var(--photon); border-width: 2px; }
+    .project-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .project-title { font-size: 0.97rem; font-weight: 800; color: var(--text); }
+    .project-org { font-size: 0.82rem; color: var(--accent2); font-weight: 600; margin-top: 2px; }
+    .project-date { font-size: 0.75rem; color: var(--muted); white-space: nowrap; margin-top: 3px; background: var(--accent-light); padding: 2px 10px; border-radius: 10px; }
+    .project-date.current { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); font-weight: 700; }
+    .project-desc { font-size: 0.84rem; color: var(--muted); margin-bottom: 16px; font-style: italic; }
+    .project-list { list-style: none; padding: 0; margin-bottom: 18px; }
+    .project-list li { font-size: 0.84rem; color: var(--text); padding: 3px 0 3px 16px; position: relative; line-height: 1.65; }
+    .project-list li::before { content: '▸'; position: absolute; left: 0; color: var(--accent2); font-size: 0.72rem; top: 6px; }
+    .project-list li.hot-item::before { color: var(--photon); }
+    .badge { display: inline-block; background: #fff3cd; color: #7a5c00; font-size: 0.69rem; font-weight: 700; padding: 2px 9px; border-radius: 10px; border: 1px solid #ffc107; margin-left: 8px; vertical-align: middle; }
+    .badge.photon { background: var(--photon-light); color: var(--photon); border-color: var(--photon); }
+
+    /* ── INFOGRAPHIC ── */
+    .infographic {
+      background: linear-gradient(135deg, #edf4fc 0%, #e5edf8 100%);
+      border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-top: 4px;
+    }
+    .infographic-title { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; text-align: center; }
+    .pipeline { display: flex; align-items: flex-start; justify-content: center; gap: 0; flex-wrap: nowrap; overflow-x: auto; padding: 4px 8px; }
+    .pipeline-step { display: flex; flex-direction: column; align-items: center; min-width: 72px; max-width: 88px; flex-shrink: 1; }
+    .pipeline-dot { width: 42px; height: 42px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; color: white; box-shadow: 0 3px 10px rgba(26,58,92,0.25); flex-shrink: 0; position: relative; z-index: 1; }
+    .pipeline-dot.hot { background: var(--photon); }
+    .pipeline-line { flex: 1; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); margin: 19px -2px 0; min-width: 8px; max-width: 20px; flex-shrink: 1; }
+    .pipeline-label { font-size: 0.62rem; font-weight: 700; color: var(--text); text-align: center; margin-top: 6px; line-height: 1.3; }
+    .pipeline-sub { font-size: 0.58rem; color: var(--muted); text-align: center; margin-top: 2px; line-height: 1.3; }
+
+    .key-finding {
+      background: linear-gradient(135deg, var(--success-bg), #f1f8e9);
+      border: 1.5px solid var(--success-border); border-radius: 10px;
+      padding: 12px 15px; margin-top: 14px; display: flex; gap: 10px; align-items: flex-start;
+    }
+    .key-finding.photon-find {
+      background: linear-gradient(135deg, var(--photon-light), #f3eeff);
+      border-color: var(--photon);
+    }
+    .key-finding-icon { font-size: 1.2rem; flex-shrink: 0; }
+    .key-finding-text { font-size: 0.75rem; font-weight: 600; color: var(--success); line-height: 1.5; }
+    .key-finding.photon-find .key-finding-text { color: var(--photon); }
+
+    /* FA tools grid */
+    .fa-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 10px; }
+    .fa-card { background: white; border: 1.5px solid var(--border); border-radius: 9px; padding: 9px 11px; text-align: center; }
+    .fa-card.hot { border-color: var(--photon); }
+    .fa-card .fa-icon { font-size: 1.2rem; }
+    .fa-card .fa-name { font-size: 0.68rem; font-weight: 800; color: var(--accent); margin-top: 3px; }
+    .fa-card.hot .fa-name { color: var(--photon); }
+    .fa-card .fa-detail { font-size: 0.6rem; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+
+    /* DOE */
+    .doe-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .doe-param { background: white; border: 1.5px solid var(--accent2); border-radius: 8px; padding: 8px 10px; text-align: center; }
+    .doe-param-icon { font-size: 1.1rem; }
+    .doe-param-name { font-size: 0.68rem; font-weight: 700; color: var(--accent); margin-top: 3px; }
+    .doe-param-range { font-size: 0.6rem; color: var(--muted); margin-top: 1px; }
+    .doe-center { background: var(--accent); border-radius: 10px; padding: 10px; text-align: center; color: white; margin-bottom: 14px; }
+    .doe-center-title { font-size: 0.8rem; font-weight: 800; }
+    .doe-center-sub { font-size: 0.65rem; opacity: 0.85; margin-top: 3px; }
+
+    .result-bar-wrap { margin-bottom: 10px; }
+    .result-bar-label { display: flex; justify-content: space-between; font-size: 0.72rem; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .result-bar-label span { color: var(--accent2); }
+    .result-bar-track { height: 8px; background: var(--accent-light); border-radius: 4px; overflow: hidden; }
+    .result-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 4px; }
+
+    /* Transfer */
+    .transfer-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 0.82rem; }
+    .transfer-from { flex: 1; background: #fff8e1; border: 1px solid #f5c842; border-radius: 8px; padding: 8px 11px; color: #5a4000; font-weight: 600; line-height: 1.35; }
+    .transfer-arrow { font-size: 1.2rem; color: var(--accent2); flex-shrink: 0; }
+    .transfer-to { flex: 1; background: var(--accent-light); border: 1px solid var(--accent2); border-radius: 8px; padding: 8px 11px; color: var(--accent); font-weight: 700; line-height: 1.35; }
+
+    /* ── EDUCATION ── */
+    .edu-card { background: var(--card-bg); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0; padding: 16px 20px; margin-bottom: 12px; transition: box-shadow 0.2s; }
+    .edu-card:hover { box-shadow: 0 4px 16px rgba(26,58,92,0.08); }
+    .edu-degree { font-size: 0.93rem; font-weight: 800; color: var(--text); }
+    .edu-school { font-size: 0.84rem; color: var(--accent2); margin: 3px 0; font-weight: 600; }
+    .edu-detail { font-size: 0.78rem; color: var(--muted); line-height: 1.6; }
+    .edu-award { margin-top: 6px; font-size: 0.78rem; color: #b07d00; font-weight: 700; background: #fff9e6; border: 1px solid #f5d76e; border-radius: 6px; padding: 4px 10px; display: inline-block; }
+
+    /* ── SKILLS ── */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+    .skill-group { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 15px 17px; transition: box-shadow 0.2s; }
+    .skill-group:hover { box-shadow: 0 4px 14px rgba(26,58,92,0.08); }
+    .skill-group.priority { border-color: var(--accent2); border-width: 1.5px; }
+    .skill-group.photon-priority { border-color: var(--photon); border-width: 1.5px; }
+    .skill-group-title { font-size: 0.73rem; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 9px; display: flex; align-items: center; gap: 6px; }
+    .skill-group.photon-priority .skill-group-title { color: var(--photon); }
+    .skill-item { font-size: 0.81rem; color: var(--text); padding: 2px 0; display: flex; align-items: center; gap: 7px; }
+    .skill-item::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--accent2); flex-shrink: 0; }
+
+    /* ── CONTACT ── */
+    .contact-btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 9px; text-decoration: none; font-size: 0.88rem; font-weight: 700; transition: all 0.2s; }
+    .contact-btn.primary { background: var(--accent); color: white; }
+    .contact-btn.primary:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(26,58,92,0.3); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--footer-bg); border-top: 1px solid var(--border); text-align: center; padding: 22px; font-size: 0.76rem; color: var(--muted); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .layout { flex-direction: column; }
+      aside { width: 100%; position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 24px 20px; }
+      main { padding: 28px 20px 52px; }
+      nav { gap: 10px; padding: 0 10px; overflow-x: auto; }
+      nav a { white-space: nowrap; }
+      .role-tabs { grid-template-columns: 1fr; }
+      .fa-grid { grid-template-columns: repeat(2, 1fr); }
+      .doe-grid { grid-template-columns: repeat(2, 1fr); }
+      .pipeline { flex-wrap: wrap; justify-content: flex-start; }
+      .pipeline-line { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <span class="nav-brand">Chang Ho Yu</span>
+  <span class="nav-target" data-i18n="nav-target">Product Eng / Process Integration · Silicon Photonics</span>
+  <a href="#about" data-i18n="nav-about">About</a>
+  <a href="#fit" data-i18n="nav-fit">Fit</a>
+  <a href="#experience" data-i18n="nav-experience">Experience</a>
+  <a href="#skills" data-i18n="nav-skills">Skills</a>
+  <a href="#education" data-i18n="nav-education">Education</a>
+  <a href="#contact" data-i18n="nav-contact">Contact</a>
+  <button class="lang-btn" onclick="toggleLang()" id="lang-btn">中文</button>
+</nav>
+
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside>
+    <div class="avatar-wrap">
+      <img src="RESUME/畢業照.jpg" alt="Chang Ho Yu">
+    </div>
+    <div class="sidebar-name">Chang Ho Yu</div>
+    <div class="sidebar-name-zh">張合羽</div>
+    <div class="sidebar-tagline" data-i18n-html="sidebar-tagline">
+      Product Engineer · Chipbond Technology<br>
+      M.S. · National Taiwan University (GPA 4.0/4.3)<br><br>
+      NPI &amp; volume production of <strong>silicon photonics</strong> products;
+      FIB/EDS failure analysis; customer Genba coordination; SPC &amp; CAPA execution.
+    </div>
+
+    <div class="photon-badge">
+      <span>🔮</span>
+      <span data-i18n-html="photon-badge-text">Silicon Photonics NPI<br>Domestic &amp; intl. customers</span>
+    </div>
+
+    <hr class="sidebar-divider">
+
+    <div class="sidebar-section-title" data-i18n="sidebar-s-contact">Contact</div>
+    <div class="sidebar-info-item">
+      <span class="icon">✉️</span>
+      <a href="mailto:changhoyur12b44017@gmail.com">changhoyur12b44017<br>@gmail.com</a>
+    </div>
+    <div class="sidebar-info-item">
+      <span class="icon">📱</span>
+      <span>0919-179-654</span>
+    </div>
+    <div class="sidebar-info-item">
+      <span class="icon">📍</span>
+      <span data-i18n="sidebar-location">Taiwan · Hsinchu / Taipei</span>
+    </div>
+
+    <hr class="sidebar-divider">
+
+    <div class="sidebar-section-title" data-i18n="sidebar-s-skills">Core Competencies</div>
+    <div>
+      <span class="skill-tag hot" data-i18n="tag-siph">Silicon Photonics</span>
+      <span class="skill-tag hot" data-i18n="tag-npi">NPI / HVM Ramp</span>
+      <span class="skill-tag hot" data-i18n="tag-fib">FIB / EDS</span>
+      <span class="skill-tag" data-i18n="tag-fa">Failure Analysis (RCA)</span>
+      <span class="skill-tag" data-i18n="tag-spc">SPC / CAPA</span>
+      <span class="skill-tag" data-i18n="tag-genba">Customer Genba</span>
+      <span class="skill-tag" data-i18n="tag-qual">Product Qualification</span>
+      <span class="skill-tag" data-i18n="tag-doe">DOE · Statistical</span>
+      <span class="skill-tag" data-i18n="tag-coord">Cross-team Coordination</span>
+    </div>
+
+    <hr class="sidebar-divider">
+
+    <div class="sidebar-section-title" data-i18n="sidebar-s-role">Current Role</div>
+    <div class="sidebar-info-item">
+      <span class="icon">🏭</span>
+      <span data-i18n-html="sidebar-role-text"><strong>Product Engineer</strong><br><small style="color:var(--muted)">Chipbond Technology (頎邦科技)</small><br><small style="color:var(--success); font-weight:700;">Active · 2026.06–Present</small></span>
+    </div>
+
+    <hr class="sidebar-divider">
+
+    <div class="sidebar-section-title" data-i18n="sidebar-s-edu">Education</div>
+    <div class="sidebar-info-item">
+      <span class="icon">🎓</span>
+      <span data-i18n-html="sidebar-edu-text"><strong>M.S.</strong> National Taiwan University<br><small style="color:var(--muted)">GPA 4.0/4.3 · ⭐ Outstanding Award</small></span>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- About -->
+    <section id="about">
+      <div class="bio-greeting" data-i18n="bio-greeting">Chang Ho Yu — Product &amp; Process Integration Engineer</div>
+
+      <div class="photon-banner">
+        <div class="photon-banner-label" data-i18n="banner-label">⚡ Career Highlight</div>
+        <div class="photon-banner-title" data-i18n="banner-title">Silicon Photonics NPI · Chipbond Technology</div>
+        <div class="photon-banner-sub" data-i18n-html="banner-sub">
+          Currently coordinating <strong>new product introduction (NPI) and high-volume manufacturing ramp</strong>
+          of silicon photonics packages for multiple leading domestic and international customers at Chipbond Technology.
+          Silicon photonics — integrating optical waveguides, modulators, and photodetectors on silicon — represents the
+          next generation of optical interconnects for AI data centers, 5G, and LiDAR. Bringing this product class to
+          production readiness demands tight cross-functional coordination, advanced failure analysis, and systematic
+          process qualification.
+        </div>
+        <div class="photon-pills">
+          <span class="photon-pill" data-i18n="pill-pic">Photonic Integrated Circuit (PIC)</span>
+          <span class="photon-pill" data-i18n="pill-pkg">Optical Interconnect Packaging</span>
+          <span class="photon-pill" data-i18n="pill-npi">NPI → HVM Ramp</span>
+          <span class="photon-pill">FIB / EDS FA</span>
+          <span class="photon-pill" data-i18n="pill-qual">Customer Qualification</span>
+          <span class="photon-pill">CAPA / SPC</span>
+        </div>
+      </div>
+
+      <p class="bio-text" data-i18n-html="bio-text">
+        Product Engineer at <strong>Chipbond Technology</strong> (頎邦科技), with hands-on responsibility for
+        silicon photonics product NPI, multi-customer production audits, and defect root cause analysis using
+        FIB cross-sectioning and EDS. Complemented by an M.S. from <strong>National Taiwan University</strong>
+        (GPA 4.0/4.3) where I built a complete validated multi-step process from scratch using DOE-driven
+        optimization — a direct analogue to the systematic process development and yield improvement work
+        demanded in both product engineering and process integration roles.
+      </p>
+
+      <div class="highlight-row">
+        <div class="highlight-card hot">
+          <div class="number">SiPh</div>
+          <div class="label" data-i18n-html="hc-siph">Silicon Photonics NPI<br>leading intl. customers</div>
+        </div>
+        <div class="highlight-card hot">
+          <div class="number">FIB+EDS</div>
+          <div class="label" data-i18n-html="hc-fib">Advanced FA tools<br>defect root cause analysis</div>
+        </div>
+        <div class="highlight-card">
+          <div class="number">+70%</div>
+          <div class="label" data-i18n-html="hc-throughput">Process throughput<br>via automated pipeline</div>
+        </div>
+        <div class="highlight-card">
+          <div class="number">92→99%</div>
+          <div class="label" data-i18n-html="hc-accuracy">Output accuracy<br>after DOE refinement</div>
+        </div>
+        <div class="highlight-card">
+          <div class="number">4.0/4.3</div>
+          <div class="label" data-i18n-html="hc-gpa">M.S. GPA<br>National Taiwan Univ.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Competency Fit -->
+    <section id="fit">
+      <h2 class="section-title" data-i18n="section-fit">⚙️ Competency Fit — Two Role Paths</h2>
+
+      <div class="role-tabs">
+        <div class="role-tab active">
+          <div class="role-tab-title" data-i18n="tab1-title">📦 Product Engineer</div>
+          <div class="role-tab-sub" data-i18n="tab1-sub">Customer interface, NPI, failure analysis, qualification, complaint resolution — directly matching current Chipbond role</div>
+        </div>
+        <div class="role-tab active">
+          <div class="role-tab-title" data-i18n="tab2-title">⚙️ Process Integration Engineer</div>
+          <div class="role-tab-sub" data-i18n="tab2-sub">Cross-step process ownership, yield improvement, DOE, SPC, process window definition — supported by research and industry exposure</div>
+        </div>
+      </div>
+
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th data-i18n="th-req">Role Requirement</th>
+            <th data-i18n="th-ev">My Direct Evidence</th>
+            <th data-i18n="th-fit">Fit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-i18n-html="row1-req"><strong>Silicon Photonics 產品導入</strong><br><small>Silicon photonics NPI &amp; qualification</small></td>
+            <td data-i18n="row1-ev">Coordinating NPI and volume ramp for silicon photonics products at Chipbond, working with multiple leading domestic/international customers</td>
+            <td class="comp-direct" data-i18n="row1-fit">⭐ Direct experience</td>
+          </tr>
+          <tr>
+            <td data-i18n-html="row2-req"><strong>失效分析 &amp; 根因調查</strong><br><small>Failure analysis, RCA, CAPA</small></td>
+            <td data-i18n="row2-ev">FIB cross-sectioning + EDS analysis for defect investigation at Chipbond; RCA on product and process defects; CAPA execution for quality improvement</td>
+            <td class="comp-direct" data-i18n="row2-fit">⭐ Direct experience</td>
+          </tr>
+          <tr>
+            <td data-i18n-html="row3-req"><strong>客戶現場審核 &amp; 技術支援</strong><br><small>Customer Genba, complaint resolution</small></td>
+            <td data-i18n="row3-ev">Participated in production line audits (Genba) with multiple domestic and international clients; customer complaint investigation and technical resolution</td>
+            <td class="comp-direct" data-i18n="row3-fit">⭐ Direct experience</td>
+          </tr>
+          <tr>
+            <td data-i18n-html="row4-req"><strong>新產品開發製程建立</strong><br><small>Process development from zero</small></td>
+            <td data-i18n="row4-ev">NTU graduate research: independently built complete multi-step validated process SOP in domain with no reference protocols; achieved inter-batch reproducibility</td>
+            <td class="comp-check" data-i18n="row4-fit">✔ Strong analogue</td>
+          </tr>
+          <tr>
+            <td data-i18n-html="row5-req"><strong>多參數製程最適化 (DOE)</strong><br><small>Multi-parameter process optimization</small></td>
+            <td data-i18n="row5-ev">Applied Factorial DOE to simultaneously optimize 6 process variables; S/N ratio analysis to select optimum conditions; reduced trial cycles and cost</td>
+            <td class="comp-check" data-i18n="row5-fit">✔ Strong analogue</td>
+          </tr>
+          <tr>
+            <td data-i18n-html="row6-req"><strong>SPC 統計製程管制</strong><br><small>Statistical process control</small></td>
+            <td data-i18n="row6-ev">SPC analysis in current role; graduate work used SAS statistical tools to validate protocols and reagent efficacy with batch acceptance criteria</td>
+            <td class="comp-check" data-i18n="row6-fit">✔ Applied experience</td>
+          </tr>
+          <tr>
+            <td data-i18n-html="row7-req"><strong>異常分析 &amp; 製程改善</strong><br><small>Anomaly handling, yield improvement</small></td>
+            <td data-i18n="row7-ev">RCA for production defects at Chipbond; NTU: designed batch QC criteria, isolated root causes when batches failed, developed corrective SOPs</td>
+            <td class="comp-check" data-i18n="row7-fit">✔ Both direct &amp; analogue</td>
+          </tr>
+          <tr>
+            <td data-i18n-html="row8-req"><strong>可靠度測試 &amp; 產品認證</strong><br><small>Product reliability &amp; qualification</small></td>
+            <td data-i18n="row8-ev">Product reliability testing and qualification as part of Chipbond product engineering responsibilities; production ramp-up and HVM readiness assessment</td>
+            <td class="comp-check" data-i18n="row8-fit">✔ Applied experience</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <h2 class="section-title" data-i18n="section-exp">🔬 Experience</h2>
+
+      <!-- Chipbond — FEATURED -->
+      <div class="project-card featured">
+        <div class="project-header">
+          <div>
+            <div class="project-title" data-i18n-html="exp1-title">
+              Product Engineer
+              <span class="badge photon">🔮 Silicon Photonics Highlight</span>
+            </div>
+            <div class="project-org" data-i18n="exp1-org">Chipbond Technology Corporation (頎邦科技) · Bumping Business Unit</div>
+          </div>
+          <div class="project-date current" data-i18n="exp1-date">Jun 2026 – Present</div>
+        </div>
+        <div class="project-desc" data-i18n="exp1-desc">
+          Product engineering for advanced semiconductor packaging — silicon photonics NPI, multi-customer technical coordination, failure analysis, and production quality management.
+        </div>
+
+        <ul class="project-list">
+          <li class="hot-item" data-i18n-html="exp1-b1"><strong>Silicon Photonics NPI:</strong> Coordinated new product introduction and volume production ramp for silicon photonics packaging products with multiple leading domestic and international customers — spanning product qualification, process window definition, and customer acceptance sign-off.</li>
+          <li class="hot-item" data-i18n-html="exp1-b2"><strong>Failure Analysis — FIB &amp; EDS:</strong> Conducted advanced failure analysis using Focused Ion Beam (FIB) cross-sectioning to expose defect interfaces and Energy Dispersive Spectroscopy (EDS) for elemental composition verification, identifying root causes of packaging defects at the material level.</li>
+          <li data-i18n-html="exp1-b3"><strong>Customer Genba &amp; Production Audits:</strong> Participated in on-site production line audits (Genba) with multiple domestic and international clients; represented Chipbond in technical discussions covering process capability, yield data, and corrective action plans.</li>
+          <li data-i18n-html="exp1-b4"><strong>Root Cause Analysis &amp; CAPA:</strong> Performed systematic RCA on product and process defects using structured 8D/5-Why methodology; defined and executed corrective and preventive actions (CAPA) to eliminate recurrence.</li>
+          <li data-i18n-html="exp1-b5"><strong>SPC &amp; Quality Management:</strong> Applied statistical process control (SPC) to monitor key process parameters; managed product reliability testing and qualification workflows to ensure HVM readiness.</li>
+          <li data-i18n-html="exp1-b6"><strong>Customer Complaint Resolution:</strong> Investigated customer complaints end-to-end — from defect replication and failure analysis to corrective action report submission and customer technical interface.</li>
+        </ul>
+
+        <!-- Silicon Photonics Context -->
+        <div class="infographic" style="background: linear-gradient(135deg, #f3eeff 0%, #ede9fe 100%); border-color: var(--photon);">
+          <div class="infographic-title" style="color: var(--photon);" data-i18n="siph-infograph-title">What Is Silicon Photonics &amp; Why It Matters</div>
+
+          <div style="background: white; border: 1px solid var(--photon); border-radius: 10px; padding: 12px 15px; margin-bottom: 12px;">
+            <p style="font-size: 0.8rem; color: var(--text); line-height: 1.7;" data-i18n-html="siph-explain">
+              Silicon photonics integrates optical components (waveguides, modulators, photodetectors) on standard CMOS-compatible silicon — enabling ultra-high-bandwidth, low-latency optical interconnects for AI data centers, 5G optical networks, LiDAR, and optical sensing. Packaging SiPh chips requires precision optical alignment tolerances (&lt;1 µm), heterogeneous integration of III-V materials, and tight control of thermal and mechanical stress — making the manufacturing challenge significantly more complex than conventional wire-bond or flip-chip packaging.
+            </p>
+          </div>
+
+          <div class="pipeline">
+            <div class="pipeline-step">
+              <div class="pipeline-dot hot">🧩</div>
+              <div class="pipeline-label" data-i18n="pipe1-label">Customer NPI Request</div>
+              <div class="pipeline-sub" data-i18n="pipe1-sub">Spec review; feasibility; risk assessment</div>
+            </div>
+            <div class="pipeline-line"></div>
+            <div class="pipeline-step">
+              <div class="pipeline-dot hot">⚙️</div>
+              <div class="pipeline-label" data-i18n="pipe2-label">Process Definition</div>
+              <div class="pipeline-sub" data-i18n="pipe2-sub">Window setting; SOP build; pilot run</div>
+            </div>
+            <div class="pipeline-line"></div>
+            <div class="pipeline-step">
+              <div class="pipeline-dot hot">🔬</div>
+              <div class="pipeline-label" data-i18n="pipe3-label">FA &amp; Qualification</div>
+              <div class="pipeline-sub" data-i18n="pipe3-sub">FIB/EDS; reliability test; yield audit</div>
+            </div>
+            <div class="pipeline-line"></div>
+            <div class="pipeline-step">
+              <div class="pipeline-dot hot">🤝</div>
+              <div class="pipeline-label" data-i18n="pipe4-label">Customer Approval</div>
+              <div class="pipeline-sub" data-i18n="pipe4-sub">Genba audit; data review; sign-off</div>
+            </div>
+            <div class="pipeline-line"></div>
+            <div class="pipeline-step">
+              <div class="pipeline-dot hot">🚀</div>
+              <div class="pipeline-label" data-i18n="pipe5-label">HVM Ramp</div>
+              <div class="pipeline-sub" data-i18n="pipe5-sub">SPC monitor; CAPA; continuous improvement</div>
+            </div>
+          </div>
+
+          <!-- FA Tools -->
+          <div style="margin-top: 14px;">
+            <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--photon); margin-bottom: 10px; text-align: center;" data-i18n="fa-toolkit-title">Failure Analysis Toolkit</div>
+            <div class="fa-grid">
+              <div class="fa-card hot">
+                <div class="fa-icon">🔭</div>
+                <div class="fa-name" data-i18n="fa1-name">FIB Cross-section</div>
+                <div class="fa-detail" data-i18n="fa1-detail">Focused Ion Beam precise cross-cutting; interface exposure; defect localization</div>
+              </div>
+              <div class="fa-card hot">
+                <div class="fa-icon">⚡</div>
+                <div class="fa-name" data-i18n="fa2-name">EDS Analysis</div>
+                <div class="fa-detail" data-i18n="fa2-detail">Elemental composition mapping; contamination ID; IMC phase identification</div>
+              </div>
+              <div class="fa-card">
+                <div class="fa-icon">🔬</div>
+                <div class="fa-name" data-i18n="fa3-name">SEM Inspection</div>
+                <div class="fa-detail" data-i18n="fa3-detail">High-resolution surface morphology; defect classification</div>
+              </div>
+              <div class="fa-card">
+                <div class="fa-icon">📊</div>
+                <div class="fa-name">SPC / DOE</div>
+                <div class="fa-detail" data-i18n="fa4-detail">Process parameter monitoring; statistical root-cause isolation</div>
+              </div>
+              <div class="fa-card">
+                <div class="fa-icon">🧪</div>
+                <div class="fa-name" data-i18n="fa5-name">Reliability Testing</div>
+                <div class="fa-detail" data-i18n="fa5-detail">JEDEC-based qualification; thermal cycling; product sign-off</div>
+              </div>
+              <div class="fa-card">
+                <div class="fa-icon">📋</div>
+                <div class="fa-name">8D / CAPA</div>
+                <div class="fa-detail" data-i18n="fa6-detail">Structured RCA reporting; corrective &amp; preventive action closure</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="key-finding photon-find" style="margin-top: 12px;">
+            <div class="key-finding-icon">🔮</div>
+            <div class="key-finding-text" data-i18n="siph-kf">Silicon photonics packaging is one of the fastest-growing segments in advanced semiconductor packaging, driven by AI inference infrastructure and 800G/1.6T optical transceiver demand. Hands-on NPI and FA experience in this domain is a genuine differentiator in the current talent market.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NTU Graduate Research -->
+      <div class="project-card">
+        <div class="project-header">
+          <div>
+            <div class="project-title" data-i18n-html="exp2-title">
+              Research Assistant — Process Development from Zero
+              <span class="badge">⭐ Outstanding Award 2025</span>
+            </div>
+            <div class="project-org" data-i18n="exp2-org">National Taiwan University · Institute of Ecology and Evolutionary Biology</div>
+          </div>
+          <div class="project-date" data-i18n="exp2-date">Sep 2023 – Aug 2025</div>
+        </div>
+        <div class="project-desc" data-i18n="exp2-desc">
+          Built a complete validated multi-step analytical process with no prior reference protocols — demonstrating the same core competencies demanded in semiconductor process development: DOE, SOP standardization, anomaly root-cause analysis, and automated QC pipelines.
+        </div>
+        <ul class="project-list">
+          <li data-i18n-html="exp2-b1"><strong>SOP from scratch:</strong> Developed complete process protocols (sample intake → processing → DOE optimization → automated analysis → reporting) achieving inter-batch reproducibility with no reference standards.</li>
+          <li data-i18n-html="exp2-b2"><strong>DOE multi-parameter optimization:</strong> Applied Factorial Design to simultaneously optimize 6 process variables; reduced trial cycles and reagent cost while maintaining output quality.</li>
+          <li data-i18n-html="exp2-b3"><strong>Automated QC pipeline:</strong> Built scripting-based image analysis pipeline; increased throughput <strong>+70%</strong> and improved detection accuracy from 92% → <strong>99%</strong>.</li>
+          <li data-i18n-html="exp2-b4"><strong>Batch QC &amp; anomaly handling:</strong> Defined acceptance criteria; developed root-cause workflow for out-of-spec batches; implemented corrective SOPs — mirroring production anomaly management.</li>
+          <li data-i18n-html="exp2-b5"><strong>Cross-institutional coordination:</strong> Managed quality consistency across 100+ members from 5 institutions in complex multi-stakeholder field operations.</li>
+        </ul>
+
+        <div class="infographic">
+          <div class="infographic-title" data-i18n="doe-infograph-title">DOE-Driven Optimization · 6-Parameter System (Methodology Transfer)</div>
+          <div class="doe-center">
+            <div class="doe-center-title" data-i18n="doe-center-title">Factorial DOE · Taguchi Method</div>
+            <div class="doe-center-sub" data-i18n="doe-center-sub">Simultaneous multi-parameter optimization → minimum experiments, maximum process insight</div>
+          </div>
+          <div class="doe-grid">
+            <div class="doe-param"><div class="doe-param-icon">💉</div><div class="doe-param-name" data-i18n="doe-p1">Parameter 1</div><div class="doe-param-range" data-i18n="doe-p1r">3 levels each</div></div>
+            <div class="doe-param"><div class="doe-param-icon">⏱️</div><div class="doe-param-name" data-i18n="doe-p2">Parameter 2</div><div class="doe-param-range" data-i18n="doe-p2r">Time / Temp</div></div>
+            <div class="doe-param"><div class="doe-param-icon">🌡️</div><div class="doe-param-name" data-i18n="doe-p3">Parameter 3</div><div class="doe-param-range" data-i18n="doe-p3r">Concentration</div></div>
+            <div class="doe-param"><div class="doe-param-icon">🧪</div><div class="doe-param-name" data-i18n="doe-p4">Parameter 4</div><div class="doe-param-range" data-i18n="doe-p4r">Duration</div></div>
+            <div class="doe-param"><div class="doe-param-icon">🔪</div><div class="doe-param-name" data-i18n="doe-p5">Parameter 5</div><div class="doe-param-range" data-i18n="doe-p5r">Physical dims</div></div>
+            <div class="doe-param"><div class="doe-param-icon">⏳</div><div class="doe-param-name" data-i18n="doe-p6">Parameter 6</div><div class="doe-param-range" data-i18n="doe-p6r">Reaction time</div></div>
+          </div>
+          <div class="result-bar-wrap">
+            <div class="result-bar-label" data-i18n-html="rbar1-label">Process throughput improvement <span>+70%</span></div>
+            <div class="result-bar-track"><div class="result-bar-fill" style="width:85%"></div></div>
+          </div>
+          <div class="result-bar-wrap">
+            <div class="result-bar-label" data-i18n-html="rbar2-label">Output accuracy <span>92% → 99%</span></div>
+            <div class="result-bar-track"><div class="result-bar-fill" style="width:99%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NCKU Intern -->
+      <div class="project-card">
+        <div class="project-header">
+          <div>
+            <div class="project-title" data-i18n="exp3-title">Laboratory Intern · NSTC Undergraduate Research Project</div>
+            <div class="project-org" data-i18n="exp3-org">National Cheng Kung University · Neuro-Molecular Laboratory</div>
+          </div>
+          <div class="project-date" data-i18n="exp3-date">Jul 2020 – Sep 2021</div>
+        </div>
+        <div class="project-desc" data-i18n="exp3-desc">Independent research project — systematic experimental design, multi-technique execution, controlled variable isolation, and quantitative analysis.</div>
+        <ul class="project-list">
+          <li data-i18n-html="exp3-b1">Designed and submitted an independent <strong>NSTC research proposal</strong>; planned experimental workflow and resource allocation from project start.</li>
+          <li data-i18n-html="exp3-b2">Applied controlled experimental design to isolate variables across multiple treatment conditions; strict procedural consistency across replicates.</li>
+          <li data-i18n-html="exp3-b3">Completed <strong>LAC (Laboratory Animal Center) certification</strong> and NHRI cell culture professional training.</li>
+        </ul>
+        <div class="infographic">
+          <div class="infographic-title" data-i18n="transfer-title">Core Methodology Transfer to Semiconductor Engineering</div>
+          <div class="transfer-row">
+            <div class="transfer-from" data-i18n="tr1-from">🔍 Root-cause diagnosed failed experimental batches; isolated out-of-spec variable; built corrective protocol</div>
+            <div class="transfer-arrow">→</div>
+            <div class="transfer-to" data-i18n="tr1-to">產品/製程異常分析 · Defect RCA and corrective action — same logic, applied to packaging defects</div>
+          </div>
+          <div class="transfer-row">
+            <div class="transfer-from" data-i18n="tr2-from">📋 Built process SOPs for novel workflows with no reference standard; verified reproducibility across batches</div>
+            <div class="transfer-arrow">→</div>
+            <div class="transfer-to" data-i18n="tr2-to">製程建立與確效 · Process standardization, window definition, and validation documentation</div>
+          </div>
+          <div class="transfer-row">
+            <div class="transfer-from" data-i18n="tr3-from">📉 Minimized reagent to lowest-effective dose via DOE; reduced waste without compromising output quality</div>
+            <div class="transfer-arrow">→</div>
+            <div class="transfer-to" data-i18n="tr3-to">製程成本最適化 · Cost reduction through systematic process parameter optimization</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2 class="section-title" data-i18n="section-skills">🛠 Skills &amp; Tools</h2>
+      <div class="skills-grid">
+        <div class="skill-group photon-priority">
+          <div class="skill-group-title" data-i18n="sg1-title">🔮 Silicon Photonics</div>
+          <div class="skill-item" data-i18n="sg1-i1">SiPh Product NPI Coordination</div>
+          <div class="skill-item" data-i18n="sg1-i2">Photonic Package Qualification</div>
+          <div class="skill-item" data-i18n="sg1-i3">HVM Ramp Readiness Assessment</div>
+          <div class="skill-item" data-i18n="sg1-i4">Customer Technical Interface</div>
+        </div>
+        <div class="skill-group photon-priority">
+          <div class="skill-group-title" data-i18n="sg2-title">🔬 Failure Analysis</div>
+          <div class="skill-item" data-i18n="sg2-i1">FIB Cross-Section Analysis</div>
+          <div class="skill-item" data-i18n="sg2-i2">EDS Elemental Analysis</div>
+          <div class="skill-item" data-i18n="sg2-i3">Defect Root Cause (RCA)</div>
+          <div class="skill-item" data-i18n="sg2-i4">8D Report / CAPA</div>
+        </div>
+        <div class="skill-group priority">
+          <div class="skill-group-title" data-i18n="sg3-title">⚙️ Process Engineering</div>
+          <div class="skill-item" data-i18n="sg3-i1">DOE / Factorial Design (Taguchi)</div>
+          <div class="skill-item" data-i18n="sg3-i2">SOP Development &amp; Validation</div>
+          <div class="skill-item" data-i18n="sg3-i3">Multi-parameter Optimization</div>
+          <div class="skill-item" data-i18n="sg3-i4">SPC Analysis</div>
+          <div class="skill-item" data-i18n="sg3-i5">Batch QC &amp; Acceptance Criteria</div>
+        </div>
+        <div class="skill-group priority">
+          <div class="skill-group-title" data-i18n="sg4-title">🤝 Product Engineering</div>
+          <div class="skill-item" data-i18n="sg4-i1">New Product Introduction (NPI)</div>
+          <div class="skill-item" data-i18n="sg4-i2">Customer Production Audits</div>
+          <div class="skill-item" data-i18n="sg4-i3">Complaint Investigation</div>
+          <div class="skill-item" data-i18n="sg4-i4">Reliability Testing</div>
+          <div class="skill-item" data-i18n="sg4-i5">Cross-functional Coordination</div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-title" data-i18n="sg5-title">📊 Data &amp; Analysis</div>
+          <div class="skill-item" data-i18n="sg5-i1">SAS (Statistical Analysis)</div>
+          <div class="skill-item" data-i18n="sg5-i2">Automated Image Pipeline (AI)</div>
+          <div class="skill-item">QuPath / NIS-Elements D</div>
+          <div class="skill-item" data-i18n="sg5-i4">Microsoft Office Suite</div>
+          <div class="skill-item" data-i18n="sg5-i5">Technical Report Writing (EN/ZH)</div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-title" data-i18n="sg6-title">🌐 Soft Skills</div>
+          <div class="skill-item" data-i18n="sg6-i1">International Customer Interface</div>
+          <div class="skill-item" data-i18n="sg6-i2">Scientific Presentation (EN)</div>
+          <div class="skill-item" data-i18n="sg6-i3">Multi-org Project Coordination</div>
+          <div class="skill-item" data-i18n="sg6-i4">Teaching / Knowledge Transfer</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <h2 class="section-title" data-i18n="section-edu">🎓 Education</h2>
+
+      <div class="edu-card">
+        <div class="edu-degree" data-i18n="edu1-degree">Master of Science · Biological Sciences</div>
+        <div class="edu-school" data-i18n="edu1-school">National Taiwan University (國立臺灣大學)</div>
+        <div class="edu-detail" data-i18n="edu1-detail">Institute of Ecology and Evolutionary Biology &nbsp;·&nbsp; Sep 2023 – Aug 2025</div>
+        <div class="edu-detail">GPA &nbsp;<strong>4.0 / 4.3</strong></div>
+        <div class="edu-award" data-i18n="edu1-award">⭐ 特優 (Top Honor) — 2025 NTU IEEB Student Academic Presentation</div>
+      </div>
+
+      <div class="edu-card">
+        <div class="edu-degree" data-i18n="edu2-degree">Bachelor of Science · Biological Sciences &amp; Technology</div>
+        <div class="edu-school" data-i18n="edu2-school">National Cheng Kung University (國立成功大學)</div>
+        <div class="edu-detail" data-i18n="edu2-detail">Department of Life Sciences &nbsp;·&nbsp; Sep 2019 – Jul 2023</div>
+        <div class="edu-detail" data-i18n="edu2-nstc">NSTC Undergraduate Research Project Recipient</div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2 class="section-title" data-i18n="section-contact">✉️ Contact</h2>
+      <p style="font-size:0.88rem; color:var(--muted); margin-bottom: 18px; line-height:1.7;" data-i18n-html="contact-text">
+        Currently a Product Engineer at Chipbond Technology with hands-on silicon photonics NPI experience.
+        Open to discussions about product engineering and process integration engineer opportunities
+        where advanced semiconductor packaging — particularly silicon photonics — is involved.<br>
+        Based in Taiwan; available for Hsinchu or Taipei.
+      </p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="mailto:changhoyur12b44017@gmail.com" class="contact-btn primary" data-i18n="contact-btn">
+          ✉️ Email Me
+        </a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Footer -->
+<footer>
+  <p data-i18n="footer-text">© 2026 Chang Ho Yu (張合羽) &nbsp;·&nbsp; Product Engineer · Chipbond Technology &nbsp;·&nbsp; M.S. National Taiwan University &nbsp;·&nbsp; Taiwan</p>
+</footer>
+
+<script>
+const T = {
+  en: {
+    // Nav
+    'nav-target': 'Product Eng / Process Integration · Silicon Photonics',
+    'nav-about': 'About',
+    'nav-fit': 'Fit',
+    'nav-experience': 'Experience',
+    'nav-skills': 'Skills',
+    'nav-education': 'Education',
+    'nav-contact': 'Contact',
+
+    // Sidebar
+    'sidebar-tagline': 'Product Engineer · Chipbond Technology<br>M.S. · National Taiwan University (GPA 4.0/4.3)<br><br>NPI &amp; volume production of <strong>silicon photonics</strong> products; FIB/EDS failure analysis; customer Genba coordination; SPC &amp; CAPA execution.',
+    'photon-badge-text': 'Silicon Photonics NPI<br>Domestic &amp; intl. customers',
+    'sidebar-s-contact': 'Contact',
+    'sidebar-location': 'Taiwan · Hsinchu / Taipei',
+    'sidebar-s-skills': 'Core Competencies',
+    'tag-siph': 'Silicon Photonics',
+    'tag-npi': 'NPI / HVM Ramp',
+    'tag-fib': 'FIB / EDS',
+    'tag-fa': 'Failure Analysis (RCA)',
+    'tag-spc': 'SPC / CAPA',
+    'tag-genba': 'Customer Genba',
+    'tag-qual': 'Product Qualification',
+    'tag-doe': 'DOE · Statistical',
+    'tag-coord': 'Cross-team Coordination',
+    'sidebar-s-role': 'Current Role',
+    'sidebar-role-text': '<strong>Product Engineer</strong><br><small style="color:var(--muted)">Chipbond Technology (頎邦科技)</small><br><small style="color:var(--success); font-weight:700;">Active · 2026.06–Present</small>',
+    'sidebar-s-edu': 'Education',
+    'sidebar-edu-text': '<strong>M.S.</strong> National Taiwan University<br><small style="color:var(--muted)">GPA 4.0/4.3 · ⭐ Outstanding Award</small>',
+
+    // Bio
+    'bio-greeting': 'Chang Ho Yu — Product &amp; Process Integration Engineer',
+    'banner-label': '⚡ Career Highlight',
+    'banner-title': 'Silicon Photonics NPI · Chipbond Technology',
+    'banner-sub': 'Currently coordinating <strong>new product introduction (NPI) and high-volume manufacturing ramp</strong> of silicon photonics packages for multiple leading domestic and international customers at Chipbond Technology. Silicon photonics — integrating optical waveguides, modulators, and photodetectors on silicon — represents the next generation of optical interconnects for AI data centers, 5G, and LiDAR. Bringing this product class to production readiness demands tight cross-functional coordination, advanced failure analysis, and systematic process qualification.',
+    'pill-pic': 'Photonic Integrated Circuit (PIC)',
+    'pill-pkg': 'Optical Interconnect Packaging',
+    'pill-npi': 'NPI → HVM Ramp',
+    'pill-qual': 'Customer Qualification',
+    'bio-text': 'Product Engineer at <strong>Chipbond Technology</strong> (頎邦科技), with hands-on responsibility for silicon photonics product NPI, multi-customer production audits, and defect root cause analysis using FIB cross-sectioning and EDS. Complemented by an M.S. from <strong>National Taiwan University</strong> (GPA 4.0/4.3) where I built a complete validated multi-step process from scratch using DOE-driven optimization — a direct analogue to the systematic process development and yield improvement work demanded in both product engineering and process integration roles.',
+    'hc-siph': 'Silicon Photonics NPI<br>leading intl. customers',
+    'hc-fib': 'Advanced FA tools<br>defect root cause analysis',
+    'hc-throughput': 'Process throughput<br>via automated pipeline',
+    'hc-accuracy': 'Output accuracy<br>after DOE refinement',
+    'hc-gpa': 'M.S. GPA<br>National Taiwan Univ.',
+
+    // Fit section
+    'section-fit': '⚙️ Competency Fit — Two Role Paths',
+    'tab1-title': '📦 Product Engineer',
+    'tab1-sub': 'Customer interface, NPI, failure analysis, qualification, complaint resolution — directly matching current Chipbond role',
+    'tab2-title': '⚙️ Process Integration Engineer',
+    'tab2-sub': 'Cross-step process ownership, yield improvement, DOE, SPC, process window definition — supported by research and industry exposure',
+    'th-req': 'Role Requirement',
+    'th-ev': 'My Direct Evidence',
+    'th-fit': 'Fit',
+    'row1-req': '<strong>Silicon Photonics 產品導入</strong><br><small>Silicon photonics NPI &amp; qualification</small>',
+    'row1-ev': 'Coordinating NPI and volume ramp for silicon photonics products at Chipbond, working with multiple leading domestic/international customers',
+    'row1-fit': '⭐ Direct experience',
+    'row2-req': '<strong>失效分析 &amp; 根因調查</strong><br><small>Failure analysis, RCA, CAPA</small>',
+    'row2-ev': 'FIB cross-sectioning + EDS analysis for defect investigation at Chipbond; RCA on product and process defects; CAPA execution for quality improvement',
+    'row2-fit': '⭐ Direct experience',
+    'row3-req': '<strong>客戶現場審核 &amp; 技術支援</strong><br><small>Customer Genba, complaint resolution</small>',
+    'row3-ev': 'Participated in production line audits (Genba) with multiple domestic and international clients; customer complaint investigation and technical resolution',
+    'row3-fit': '⭐ Direct experience',
+    'row4-req': '<strong>新產品開發製程建立</strong><br><small>Process development from zero</small>',
+    'row4-ev': 'NTU graduate research: independently built complete multi-step validated process SOP in domain with no reference protocols; achieved inter-batch reproducibility',
+    'row4-fit': '✔ Strong analogue',
+    'row5-req': '<strong>多參數製程最適化 (DOE)</strong><br><small>Multi-parameter process optimization</small>',
+    'row5-ev': 'Applied Factorial DOE to simultaneously optimize 6 process variables; S/N ratio analysis to select optimum conditions; reduced trial cycles and cost',
+    'row5-fit': '✔ Strong analogue',
+    'row6-req': '<strong>SPC 統計製程管制</strong><br><small>Statistical process control</small>',
+    'row6-ev': 'SPC analysis in current role; graduate work used SAS statistical tools to validate protocols and reagent efficacy with batch acceptance criteria',
+    'row6-fit': '✔ Applied experience',
+    'row7-req': '<strong>異常分析 &amp; 製程改善</strong><br><small>Anomaly handling, yield improvement</small>',
+    'row7-ev': 'RCA for production defects at Chipbond; NTU: designed batch QC criteria, isolated root causes when batches failed, developed corrective SOPs',
+    'row7-fit': '✔ Both direct &amp; analogue',
+    'row8-req': '<strong>可靠度測試 &amp; 產品認證</strong><br><small>Product reliability &amp; qualification</small>',
+    'row8-ev': 'Product reliability testing and qualification as part of Chipbond product engineering responsibilities; production ramp-up and HVM readiness assessment',
+    'row8-fit': '✔ Applied experience',
+
+    // Experience
+    'section-exp': '🔬 Experience',
+    'exp1-title': 'Product Engineer <span class="badge photon">🔮 Silicon Photonics Highlight</span>',
+    'exp1-org': 'Chipbond Technology Corporation (頎邦科技) · Bumping Business Unit',
+    'exp1-date': 'Jun 2026 – Present',
+    'exp1-desc': 'Product engineering for advanced semiconductor packaging — silicon photonics NPI, multi-customer technical coordination, failure analysis, and production quality management.',
+    'exp1-b1': '<strong>Silicon Photonics NPI:</strong> Coordinated new product introduction and volume production ramp for silicon photonics packaging products with multiple leading domestic and international customers — spanning product qualification, process window definition, and customer acceptance sign-off.',
+    'exp1-b2': '<strong>Failure Analysis — FIB &amp; EDS:</strong> Conducted advanced failure analysis using Focused Ion Beam (FIB) cross-sectioning to expose defect interfaces and Energy Dispersive Spectroscopy (EDS) for elemental composition verification, identifying root causes of packaging defects at the material level.',
+    'exp1-b3': '<strong>Customer Genba &amp; Production Audits:</strong> Participated in on-site production line audits (Genba) with multiple domestic and international clients; represented Chipbond in technical discussions covering process capability, yield data, and corrective action plans.',
+    'exp1-b4': '<strong>Root Cause Analysis &amp; CAPA:</strong> Performed systematic RCA on product and process defects using structured 8D/5-Why methodology; defined and executed corrective and preventive actions (CAPA) to eliminate recurrence.',
+    'exp1-b5': '<strong>SPC &amp; Quality Management:</strong> Applied statistical process control (SPC) to monitor key process parameters; managed product reliability testing and qualification workflows to ensure HVM readiness.',
+    'exp1-b6': '<strong>Customer Complaint Resolution:</strong> Investigated customer complaints end-to-end — from defect replication and failure analysis to corrective action report submission and customer technical interface.',
+    'siph-infograph-title': 'What Is Silicon Photonics &amp; Why It Matters',
+    'siph-explain': 'Silicon photonics integrates optical components (waveguides, modulators, photodetectors) on standard CMOS-compatible silicon — enabling ultra-high-bandwidth, low-latency optical interconnects for AI data centers, 5G optical networks, LiDAR, and optical sensing. Packaging SiPh chips requires precision optical alignment tolerances (&lt;1 µm), heterogeneous integration of III-V materials, and tight control of thermal and mechanical stress — making the manufacturing challenge significantly more complex than conventional wire-bond or flip-chip packaging.',
+    'pipe1-label': 'Customer NPI Request',
+    'pipe1-sub': 'Spec review; feasibility; risk assessment',
+    'pipe2-label': 'Process Definition',
+    'pipe2-sub': 'Window setting; SOP build; pilot run',
+    'pipe3-label': 'FA &amp; Qualification',
+    'pipe3-sub': 'FIB/EDS; reliability test; yield audit',
+    'pipe4-label': 'Customer Approval',
+    'pipe4-sub': 'Genba audit; data review; sign-off',
+    'pipe5-label': 'HVM Ramp',
+    'pipe5-sub': 'SPC monitor; CAPA; continuous improvement',
+    'fa-toolkit-title': 'Failure Analysis Toolkit',
+    'fa1-name': 'FIB Cross-section',
+    'fa1-detail': 'Focused Ion Beam precise cross-cutting; interface exposure; defect localization',
+    'fa2-name': 'EDS Analysis',
+    'fa2-detail': 'Elemental composition mapping; contamination ID; IMC phase identification',
+    'fa3-name': 'SEM Inspection',
+    'fa3-detail': 'High-resolution surface morphology; defect classification',
+    'fa4-detail': 'Process parameter monitoring; statistical root-cause isolation',
+    'fa5-name': 'Reliability Testing',
+    'fa5-detail': 'JEDEC-based qualification; thermal cycling; product sign-off',
+    'fa6-detail': 'Structured RCA reporting; corrective &amp; preventive action closure',
+    'siph-kf': 'Silicon photonics packaging is one of the fastest-growing segments in advanced semiconductor packaging, driven by AI inference infrastructure and 800G/1.6T optical transceiver demand. Hands-on NPI and FA experience in this domain is a genuine differentiator in the current talent market.',
+    'exp2-title': 'Research Assistant — Process Development from Zero <span class="badge">⭐ Outstanding Award 2025</span>',
+    'exp2-org': 'National Taiwan University · Institute of Ecology and Evolutionary Biology',
+    'exp2-date': 'Sep 2023 – Aug 2025',
+    'exp2-desc': 'Built a complete validated multi-step analytical process with no prior reference protocols — demonstrating the same core competencies demanded in semiconductor process development: DOE, SOP standardization, anomaly root-cause analysis, and automated QC pipelines.',
+    'exp2-b1': '<strong>SOP from scratch:</strong> Developed complete process protocols (sample intake → processing → DOE optimization → automated analysis → reporting) achieving inter-batch reproducibility with no reference standards.',
+    'exp2-b2': '<strong>DOE multi-parameter optimization:</strong> Applied Factorial Design to simultaneously optimize 6 process variables; reduced trial cycles and reagent cost while maintaining output quality.',
+    'exp2-b3': '<strong>Automated QC pipeline:</strong> Built scripting-based image analysis pipeline; increased throughput <strong>+70%</strong> and improved detection accuracy from 92% → <strong>99%</strong>.',
+    'exp2-b4': '<strong>Batch QC &amp; anomaly handling:</strong> Defined acceptance criteria; developed root-cause workflow for out-of-spec batches; implemented corrective SOPs — mirroring production anomaly management.',
+    'exp2-b5': '<strong>Cross-institutional coordination:</strong> Managed quality consistency across 100+ members from 5 institutions in complex multi-stakeholder field operations.',
+    'doe-infograph-title': 'DOE-Driven Optimization · 6-Parameter System (Methodology Transfer)',
+    'doe-center-title': 'Factorial DOE · Taguchi Method',
+    'doe-center-sub': 'Simultaneous multi-parameter optimization → minimum experiments, maximum process insight',
+    'doe-p1': 'Parameter 1', 'doe-p1r': '3 levels each',
+    'doe-p2': 'Parameter 2', 'doe-p2r': 'Time / Temp',
+    'doe-p3': 'Parameter 3', 'doe-p3r': 'Concentration',
+    'doe-p4': 'Parameter 4', 'doe-p4r': 'Duration',
+    'doe-p5': 'Parameter 5', 'doe-p5r': 'Physical dims',
+    'doe-p6': 'Parameter 6', 'doe-p6r': 'Reaction time',
+    'rbar1-label': 'Process throughput improvement <span>+70%</span>',
+    'rbar2-label': 'Output accuracy <span>92% → 99%</span>',
+    'exp3-title': 'Laboratory Intern · NSTC Undergraduate Research Project',
+    'exp3-org': 'National Cheng Kung University · Neuro-Molecular Laboratory',
+    'exp3-date': 'Jul 2020 – Sep 2021',
+    'exp3-desc': 'Independent research project — systematic experimental design, multi-technique execution, controlled variable isolation, and quantitative analysis.',
+    'exp3-b1': 'Designed and submitted an independent <strong>NSTC research proposal</strong>; planned experimental workflow and resource allocation from project start.',
+    'exp3-b2': 'Applied controlled experimental design to isolate variables across multiple treatment conditions; strict procedural consistency across replicates.',
+    'exp3-b3': 'Completed <strong>LAC (Laboratory Animal Center) certification</strong> and NHRI cell culture professional training.',
+    'transfer-title': 'Core Methodology Transfer to Semiconductor Engineering',
+    'tr1-from': '🔍 Root-cause diagnosed failed experimental batches; isolated out-of-spec variable; built corrective protocol',
+    'tr1-to': '產品/製程異常分析 · Defect RCA and corrective action — same logic, applied to packaging defects',
+    'tr2-from': '📋 Built process SOPs for novel workflows with no reference standard; verified reproducibility across batches',
+    'tr2-to': '製程建立與確效 · Process standardization, window definition, and validation documentation',
+    'tr3-from': '📉 Minimized reagent to lowest-effective dose via DOE; reduced waste without compromising output quality',
+    'tr3-to': '製程成本最適化 · Cost reduction through systematic process parameter optimization',
+
+    // Skills
+    'section-skills': '🛠 Skills &amp; Tools',
+    'sg1-title': '🔮 Silicon Photonics',
+    'sg1-i1': 'SiPh Product NPI Coordination',
+    'sg1-i2': 'Photonic Package Qualification',
+    'sg1-i3': 'HVM Ramp Readiness Assessment',
+    'sg1-i4': 'Customer Technical Interface',
+    'sg2-title': '🔬 Failure Analysis',
+    'sg2-i1': 'FIB Cross-Section Analysis',
+    'sg2-i2': 'EDS Elemental Analysis',
+    'sg2-i3': 'Defect Root Cause (RCA)',
+    'sg2-i4': '8D Report / CAPA',
+    'sg3-title': '⚙️ Process Engineering',
+    'sg3-i1': 'DOE / Factorial Design (Taguchi)',
+    'sg3-i2': 'SOP Development &amp; Validation',
+    'sg3-i3': 'Multi-parameter Optimization',
+    'sg3-i4': 'SPC Analysis',
+    'sg3-i5': 'Batch QC &amp; Acceptance Criteria',
+    'sg4-title': '🤝 Product Engineering',
+    'sg4-i1': 'New Product Introduction (NPI)',
+    'sg4-i2': 'Customer Production Audits',
+    'sg4-i3': 'Complaint Investigation',
+    'sg4-i4': 'Reliability Testing',
+    'sg4-i5': 'Cross-functional Coordination',
+    'sg5-title': '📊 Data &amp; Analysis',
+    'sg5-i1': 'SAS (Statistical Analysis)',
+    'sg5-i2': 'Automated Image Pipeline (AI)',
+    'sg5-i4': 'Microsoft Office Suite',
+    'sg5-i5': 'Technical Report Writing (EN/ZH)',
+    'sg6-title': '🌐 Soft Skills',
+    'sg6-i1': 'International Customer Interface',
+    'sg6-i2': 'Scientific Presentation (EN)',
+    'sg6-i3': 'Multi-org Project Coordination',
+    'sg6-i4': 'Teaching / Knowledge Transfer',
+
+    // Education
+    'section-edu': '🎓 Education',
+    'edu1-degree': 'Master of Science · Biological Sciences',
+    'edu1-school': 'National Taiwan University (國立臺灣大學)',
+    'edu1-detail': 'Institute of Ecology and Evolutionary Biology &nbsp;·&nbsp; Sep 2023 – Aug 2025',
+    'edu1-award': '⭐ 特優 (Top Honor) — 2025 NTU IEEB Student Academic Presentation',
+    'edu2-degree': 'Bachelor of Science · Biological Sciences &amp; Technology',
+    'edu2-school': 'National Cheng Kung University (國立成功大學)',
+    'edu2-detail': 'Department of Life Sciences &nbsp;·&nbsp; Sep 2019 – Jul 2023',
+    'edu2-nstc': 'NSTC Undergraduate Research Project Recipient',
+
+    // Contact
+    'section-contact': '✉️ Contact',
+    'contact-text': 'Currently a Product Engineer at Chipbond Technology with hands-on silicon photonics NPI experience. Open to discussions about product engineering and process integration engineer opportunities where advanced semiconductor packaging — particularly silicon photonics — is involved.<br>Based in Taiwan; available for Hsinchu or Taipei.',
+    'contact-btn': '✉️ Email Me',
+
+    // Footer
+    'footer-text': '© 2026 Chang Ho Yu (張合羽) &nbsp;·&nbsp; Product Engineer · Chipbond Technology &nbsp;·&nbsp; M.S. National Taiwan University &nbsp;·&nbsp; Taiwan'
+  },
+
+  zh: {
+    // Nav
+    'nav-target': '產品工程師 / 製程整合工程師 · 矽光子',
+    'nav-about': '關於我',
+    'nav-fit': '適配度',
+    'nav-experience': '工作經歷',
+    'nav-skills': '技能',
+    'nav-education': '學歷',
+    'nav-contact': '聯絡',
+
+    // Sidebar
+    'sidebar-tagline': '產品工程師 · 頎邦科技<br>理學碩士 · 國立臺灣大學（GPA 4.0/4.3）<br><br><strong>矽光子</strong>產品 NPI 及量產；FIB/EDS 失效分析；客戶現場協調；SPC 與 CAPA 執行。',
+    'photon-badge-text': '矽光子 NPI<br>國內外頂尖客戶',
+    'sidebar-s-contact': '聯絡方式',
+    'sidebar-location': '台灣 · 新竹 / 台北',
+    'sidebar-s-skills': '核心職能',
+    'tag-siph': '矽光子',
+    'tag-npi': 'NPI / 量產爬坡',
+    'tag-fib': 'FIB / EDS',
+    'tag-fa': '失效分析（RCA）',
+    'tag-spc': 'SPC / CAPA',
+    'tag-genba': '客戶現場稽核',
+    'tag-qual': '產品認證',
+    'tag-doe': 'DOE · 統計分析',
+    'tag-coord': '跨部門協調',
+    'sidebar-s-role': '現職',
+    'sidebar-role-text': '<strong>產品工程師</strong><br><small style="color:var(--muted)">頎邦科技（頎邦）</small><br><small style="color:var(--success); font-weight:700;">在職中 · 2026.06–現在</small>',
+    'sidebar-s-edu': '學歷',
+    'sidebar-edu-text': '<strong>理學碩士</strong> 國立臺灣大學<br><small style="color:var(--muted)">GPA 4.0/4.3 · ⭐ 特優</small>',
+
+    // Bio
+    'bio-greeting': '張合羽 — 產品工程師 / 製程整合工程師',
+    'banner-label': '⚡ 職涯亮點',
+    'banner-title': '矽光子 NPI · 頎邦科技',
+    'banner-sub': '目前在頎邦科技負責<strong>矽光子封裝產品的新產品導入（NPI）及高量產爬坡</strong>，服務多家國內外頂尖客戶。矽光子將光波導、調變器、光偵測器整合於標準 CMOS 矽晶片上，是 AI 資料中心、5G 光網路、光達（LiDAR）的新世代光互連平台。推動此類產品進入量產需要跨部門緊密協作、先進失效分析，以及系統性製程確效能力。',
+    'pill-pic': '光子積體電路（PIC）',
+    'pill-pkg': '光互連封裝',
+    'pill-npi': 'NPI → 量產爬坡',
+    'pill-qual': '客戶產品認證',
+    'bio-text': '目前任職<strong>頎邦科技</strong>（頎邦）產品工程師，直接負責矽光子產品 NPI、多客戶量產稽核，以及使用 FIB 截面分析與 EDS 元素分析的缺陷根因調查。具備<strong>國立臺灣大學</strong>理學碩士學位（GPA 4.0/4.3），研究期間獨立從零建立多步驟確效製程並以 DOE 驅動最適化——與產品工程及製程整合職務所要求的系統化製程開發與良率改善思維完全吻合。',
+    'hc-siph': '矽光子 NPI<br>國內外頂尖客戶',
+    'hc-fib': '先進失效分析工具<br>缺陷根因調查',
+    'hc-throughput': '製程產能提升<br>自動化流程',
+    'hc-accuracy': '輸出精確度<br>DOE 精進後',
+    'hc-gpa': '碩士 GPA<br>國立臺灣大學',
+
+    // Fit section
+    'section-fit': '⚙️ 職能適配度 — 雙職涯路徑',
+    'tab1-title': '📦 產品工程師',
+    'tab1-sub': '客戶界面、NPI、失效分析、產品認證、客訴處理——直接對應現任頎邦職務',
+    'tab2-title': '⚙️ 製程整合工程師',
+    'tab2-sub': '跨步驟製程管理、良率改善、DOE、SPC、製程窗口定義——研究與實務經驗支撐',
+    'th-req': '職務需求',
+    'th-ev': '直接佐證',
+    'th-fit': '符合程度',
+    'row1-req': '<strong>矽光子產品導入</strong><br><small>NPI 及產品認證</small>',
+    'row1-ev': '在頎邦統籌矽光子產品 NPI 及量產爬坡，服務多家國內外頂尖客戶',
+    'row1-fit': '⭐ 直接實務經驗',
+    'row2-req': '<strong>失效分析 &amp; 根因調查</strong><br><small>FA、RCA、CAPA</small>',
+    'row2-ev': '頎邦：FIB 截面 + EDS 分析缺陷；產品及製程 RCA；CAPA 執行與品質改善',
+    'row2-fit': '⭐ 直接實務經驗',
+    'row3-req': '<strong>客戶現場稽核 &amp; 技術支援</strong><br><small>Genba、客訴處理</small>',
+    'row3-ev': '參與多家國內外客戶生產線現場稽核；代表頎邦進行製程能力、良率及矯正行動技術溝通',
+    'row3-fit': '⭐ 直接實務經驗',
+    'row4-req': '<strong>新產品開發製程建立</strong><br><small>從零建立製程</small>',
+    'row4-ev': '臺大研究：在無參考規程的領域獨立建立完整多步驟確效 SOP，達成批次間重現性',
+    'row4-fit': '✔ 強類比遷移',
+    'row5-req': '<strong>多參數製程最適化（DOE）</strong><br><small>製程參數最適化</small>',
+    'row5-ev': '以因子 DOE 同時最適化 6 項製程變數；S/N 比分析選定最佳條件；減少試驗循環及成本',
+    'row5-fit': '✔ 強類比遷移',
+    'row6-req': '<strong>SPC 統計製程管制</strong><br><small>Statistical process control</small>',
+    'row6-ev': '現職 SPC 分析；研究期間以 SAS 統計工具確效規程及試劑效力，設定批次驗收標準',
+    'row6-fit': '✔ 已應用經驗',
+    'row7-req': '<strong>異常分析 &amp; 製程改善</strong><br><small>異常處理、良率提升</small>',
+    'row7-ev': '頎邦：生產缺陷 RCA；臺大：設計批次 QC 標準、隔離根因、開發矯正 SOP',
+    'row7-fit': '✔ 直接 + 類比',
+    'row8-req': '<strong>可靠度測試 &amp; 產品認證</strong><br><small>產品可靠度與認證</small>',
+    'row8-ev': '頎邦產品工程職責涵蓋可靠度測試及認證流程；量產爬坡及 HVM 就緒評估',
+    'row8-fit': '✔ 已應用經驗',
+
+    // Experience
+    'section-exp': '🔬 工作經歷',
+    'exp1-title': '產品工程師 <span class="badge photon">🔮 矽光子亮點</span>',
+    'exp1-org': '頎邦科技（Chipbond Technology） · Bumping 事業部',
+    'exp1-date': '2026年6月 – 現在',
+    'exp1-desc': '先進半導體封裝產品工程——矽光子 NPI、多客戶技術協調、失效分析、量產品質管理。',
+    'exp1-b1': '<strong>矽光子 NPI：</strong>統籌矽光子封裝產品的新產品導入及量產爬坡，服務多家國內外頂尖客戶——涵蓋產品認證、製程窗口設定，以及客戶驗收簽核。',
+    'exp1-b2': '<strong>失效分析 — FIB 與 EDS：</strong>以聚焦離子束（FIB）截面技術曝露缺陷界面，並利用能量散射光譜儀（EDS）進行元素組成核實，在材料層面定位封裝缺陷根因。',
+    'exp1-b3': '<strong>客戶現場稽核：</strong>參與多家國內外客戶的生產線現場稽核（Genba）；代表頎邦進行製程能力、良率數據及矯正行動計畫的技術溝通。',
+    'exp1-b4': '<strong>根因分析與 CAPA：</strong>以 8D/5-Why 系統性方法對產品及製程缺陷執行 RCA；制定並實施矯正及預防措施（CAPA）以防止再發。',
+    'exp1-b5': '<strong>SPC 與品質管理：</strong>應用統計製程管制（SPC）監控關鍵製程參數；管理產品可靠度測試與認證流程以確保量產就緒狀態（HVM readiness）。',
+    'exp1-b6': '<strong>客訴處理：</strong>端對端調查客訴——從缺陷重現、失效分析到矯正行動報告提交及客戶技術界面溝通。',
+    'siph-infograph-title': '矽光子是什麼，為何重要',
+    'siph-explain': '矽光子將光學元件（光波導、調變器、光偵測器）整合於標準 CMOS 相容矽晶片上，為 AI 資料中心、5G 光網路、光達及光學感測提供超高頻寬、低延遲光互連平台。矽光子晶片封裝需要精密光學對準公差（&lt;1 µm）、III-V 族材料異質整合，以及熱應力與機械應力的嚴格管控——使其製造難度遠超傳統打線或覆晶封裝。',
+    'pipe1-label': '客戶 NPI 需求',
+    'pipe1-sub': '規格審查；可行性；風險評估',
+    'pipe2-label': '製程定義',
+    'pipe2-sub': '窗口設定；SOP 建立；試作',
+    'pipe3-label': 'FA 與產品認證',
+    'pipe3-sub': 'FIB/EDS；可靠度測試；良率稽核',
+    'pipe4-label': '客戶批准',
+    'pipe4-sub': 'Genba 稽核；數據審查；簽核',
+    'pipe5-label': '量產爬坡（HVM）',
+    'pipe5-sub': 'SPC 監控；CAPA；持續改善',
+    'fa-toolkit-title': '失效分析工具箱',
+    'fa1-name': 'FIB 截面分析',
+    'fa1-detail': '聚焦離子束精準截面；界面曝露；缺陷定位',
+    'fa2-name': 'EDS 元素分析',
+    'fa2-detail': '元素組成圖譜；污染物鑑定；IMC 相別識別',
+    'fa3-name': 'SEM 表面檢查',
+    'fa3-detail': '高解析度表面形貌；缺陷分類',
+    'fa4-detail': '製程參數監控；統計根因隔離',
+    'fa5-name': '可靠度測試',
+    'fa5-detail': 'JEDEC 認證；熱循環；產品簽核',
+    'fa6-detail': '結構化 RCA 報告；矯正及預防措施結案',
+    'siph-kf': '矽光子封裝是先進半導體封裝中成長最快的領域之一，由 AI 推論基礎設施與 800G/1.6T 光收發器需求驅動。在此領域擁有實際 NPI 與 FA 經驗，是目前人才市場的真實差異化優勢。',
+    'exp2-title': '研究助理 — 從零建立製程 <span class="badge">⭐ 特優 2025</span>',
+    'exp2-org': '國立臺灣大學 · 生態演化研究所',
+    'exp2-date': '2023年9月 – 2025年8月',
+    'exp2-desc': '在無任何參考規程的條件下，獨立建立完整確效多步驟分析製程——展現半導體製程開發所要求的相同核心職能：DOE、SOP 標準化、異常根因分析、自動化 QC 流程。',
+    'exp2-b1': '<strong>從零建立 SOP：</strong>開發完整製程規程（樣本收受 → 前處理 → DOE 最適化 → 自動分析 → 報告），在無參考標準下達成批次間重現性。',
+    'exp2-b2': '<strong>DOE 多參數最適化：</strong>應用因子設計同時最適化 6 項製程變數；減少試驗循環及試劑成本，同時維持輸出品質。',
+    'exp2-b3': '<strong>自動化 QC 流程：</strong>建立基於腳本的影像分析流程；產能提升 <strong>+70%</strong>，偵測精確度從 92% → <strong>99%</strong>。',
+    'exp2-b4': '<strong>批次 QC 與異常處理：</strong>制定驗收標準；開發不合規批次的根因工作流程；建立矯正 SOP——對應量產異常管理。',
+    'exp2-b5': '<strong>跨機構協調：</strong>管理 5 個機構逾 100 名成員的複雜多方利害關係人實地作業品質一致性。',
+    'doe-infograph-title': 'DOE 驅動最適化 · 6 參數系統（方法論遷移）',
+    'doe-center-title': '因子 DOE · 田口方法',
+    'doe-center-sub': '同步多參數最適化 → 最少實驗次數，最大製程洞察',
+    'doe-p1': '變數一', 'doe-p1r': '各 3 水準',
+    'doe-p2': '變數二', 'doe-p2r': '時間 / 溫度',
+    'doe-p3': '變數三', 'doe-p3r': '濃度',
+    'doe-p4': '變數四', 'doe-p4r': '持續時間',
+    'doe-p5': '變數五', 'doe-p5r': '物理尺寸',
+    'doe-p6': '變數六', 'doe-p6r': '反應時間',
+    'rbar1-label': '製程產能提升 <span>+70%</span>',
+    'rbar2-label': '輸出精確度 <span>92% → 99%</span>',
+    'exp3-title': '大學部研究實習 · 國科會研究計畫',
+    'exp3-org': '國立成功大學 · 神經分子實驗室',
+    'exp3-date': '2020年7月 – 2021年9月',
+    'exp3-desc': '獨立研究計畫——系統性實驗設計、多技術操作、受控變數隔離、定量分析。',
+    'exp3-b1': '設計並提交獨立<strong>國科會研究計畫</strong>；從計畫開始規劃實驗工作流程及資源分配。',
+    'exp3-b2': '應用受控實驗設計跨多個處理條件隔離變數；嚴格維持重複樣本間的操作一致性。',
+    'exp3-b3': '完成<strong>實驗動物中心（LAC）認證</strong>及國衛院細胞培養專業訓練。',
+    'transfer-title': '核心方法論遷移至半導體工程',
+    'tr1-from': '🔍 診斷失敗批次根因；隔離不合規變數；建立矯正規程',
+    'tr1-to': '產品/製程異常分析 · 缺陷 RCA 及矯正行動——相同邏輯，應用於封裝缺陷',
+    'tr2-from': '📋 為無參考標準的新製程建立 SOP；驗證批次間重現性',
+    'tr2-to': '製程建立與確效 · 製程標準化、窗口定義及確效文件',
+    'tr3-from': '📉 以 DOE 將試劑降至最低有效用量；在不影響輸出品質下降低浪費',
+    'tr3-to': '製程成本最適化 · 透過系統性製程參數最適化降低成本',
+
+    // Skills
+    'section-skills': '🛠 技能與工具',
+    'sg1-title': '🔮 矽光子',
+    'sg1-i1': '矽光子產品 NPI 統籌',
+    'sg1-i2': '光子封裝產品認證',
+    'sg1-i3': '量產爬坡就緒評估',
+    'sg1-i4': '客戶技術界面',
+    'sg2-title': '🔬 失效分析',
+    'sg2-i1': 'FIB 截面分析',
+    'sg2-i2': 'EDS 元素分析',
+    'sg2-i3': '缺陷根因分析（RCA）',
+    'sg2-i4': '8D 報告 / CAPA',
+    'sg3-title': '⚙️ 製程工程',
+    'sg3-i1': 'DOE / 因子設計（田口法）',
+    'sg3-i2': 'SOP 建立與確效',
+    'sg3-i3': '多參數最適化',
+    'sg3-i4': 'SPC 分析',
+    'sg3-i5': '批次 QC 與驗收標準',
+    'sg4-title': '🤝 產品工程',
+    'sg4-i1': '新產品導入（NPI）',
+    'sg4-i2': '客戶生產稽核',
+    'sg4-i3': '客訴調查',
+    'sg4-i4': '可靠度測試',
+    'sg4-i5': '跨部門協調',
+    'sg5-title': '📊 資料與分析',
+    'sg5-i1': 'SAS（統計分析）',
+    'sg5-i2': '自動化影像分析流程（AI）',
+    'sg5-i4': 'Microsoft Office 套件',
+    'sg5-i5': '中英文技術報告撰寫',
+    'sg6-title': '🌐 軟技能',
+    'sg6-i1': '國際客戶界面',
+    'sg6-i2': '英文科學簡報',
+    'sg6-i3': '跨機構專案協調',
+    'sg6-i4': '教學 / 知識傳遞',
+
+    // Education
+    'section-edu': '🎓 學歷',
+    'edu1-degree': '理學碩士 · 生物科學',
+    'edu1-school': '國立臺灣大學',
+    'edu1-detail': '生態演化研究所 &nbsp;·&nbsp; 2023年9月 – 2025年8月',
+    'edu1-award': '⭐ 特優 — 2025年臺大生態演化所學生學術發表',
+    'edu2-degree': '理學學士 · 生命科學',
+    'edu2-school': '國立成功大學',
+    'edu2-detail': '生命科學系 &nbsp;·&nbsp; 2019年9月 – 2023年7月',
+    'edu2-nstc': '國科會大學生研究計畫獲補助',
+
+    // Contact
+    'section-contact': '✉️ 聯絡方式',
+    'contact-text': '目前任職頎邦科技產品工程師，具備矽光子 NPI 第一線實務經驗。歡迎討論產品工程師或製程整合工程師機會——特別是涉及先進半導體封裝（尤其矽光子）的職缺。<br>現居台灣，可配合新竹或台北。',
+    'contact-btn': '✉️ 寄信聯絡',
+
+    // Footer
+    'footer-text': '© 2026 張合羽（Chang Ho Yu）&nbsp;·&nbsp; 產品工程師 · 頎邦科技 &nbsp;·&nbsp; 國立臺灣大學理學碩士 &nbsp;·&nbsp; 台灣'
+  }
+};
+
+let currentLang = 'en';
+
+function applyLang(lang) {
+  const dict = T[lang];
+  // text-only elements
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key] !== undefined) el.textContent = dict[key];
+  });
+  // innerHTML elements
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const key = el.getAttribute('data-i18n-html');
+    if (dict[key] !== undefined) el.innerHTML = dict[key];
+  });
+}
+
+function toggleLang() {
+  currentLang = currentLang === 'en' ? 'zh' : 'en';
+  document.getElementById('lang-btn').textContent = currentLang === 'en' ? '中文' : 'EN';
+  applyLang(currentLang);
+}
+</script>
+
+</body>
+</html>
