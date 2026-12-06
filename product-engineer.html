@@ -285,6 +285,19 @@
     .contact-btn.primary { background: var(--accent); color: white; }
     .contact-btn.primary:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(26,58,92,0.3); }
 
+    /* ── LOGO STRIP ── */
+    .logo-strip-wrap { margin: 14px 0 10px; padding: 14px 16px; background: linear-gradient(135deg, #f8fafd 0%, #f0f4fb 100%); border: 1px solid var(--border); border-radius: 10px; }
+    .logo-strip-label { font-size: 0.63rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 10px; }
+    .logo-strip { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .logo-pill { display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 11px; background: white; border: 1.5px solid #dde4ef; border-radius: 7px; font-size: 0.7rem; font-weight: 700; color: #8899b2; letter-spacing: 0.03em; white-space: nowrap; transition: all 0.2s ease; cursor: default; user-select: none; }
+    .logo-pill:hover { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(0,0,0,0.11); }
+    .logo-pill.siph:hover { color: var(--photon); border-color: var(--photon); background: var(--photon-light); }
+    .logo-pill.drv:hover { color: var(--accent2); border-color: var(--accent2); background: var(--accent-light); }
+    .logo-pill.disp:hover { color: #15803d; border-color: #86efac; background: #f0fdf4; }
+    .logo-pill .logo-img { height: 15px; width: auto; max-width: 26px; object-fit: contain; filter: grayscale(1) opacity(0.55); transition: filter 0.2s; }
+    .logo-pill:hover .logo-img { filter: grayscale(0) opacity(1); }
+    .logo-seg-divider { width: 1px; height: 24px; background: var(--border); margin: 0 2px; }
+
     /* ── FOOTER ── */
     footer { background: var(--footer-bg); border-top: 1px solid var(--border); text-align: center; padding: 22px; font-size: 0.76rem; color: var(--muted); }
 
@@ -558,6 +571,50 @@
           <li data-i18n-html="exp1-b4"><strong>Silicon Photonics Partnership:</strong> Partnered with leading domestic and international silicon photonics companies (TIA/PD) to develop, optimize, and qualify advanced packaging processes and device structures.</li>
           <li data-i18n-html="exp1-b5"><strong>Packaging Feasibility &amp; Process Design:</strong> Evaluated structure feasibility for COF/COG/Wire bonding products; reviewed IC pad design against bumping process constraints; maintained Control Plan for qualified products.</li>
         </ul>
+
+        <!-- Customer Logo Strip -->
+        <div class="logo-strip-wrap">
+          <div class="logo-strip-label" data-i18n="cust-logo-label">CUSTOMER PARTNERS</div>
+          <div class="logo-strip">
+            <!-- Silicon Photonics TIA/PD -->
+            <div class="logo-pill siph">
+              <img class="logo-img" src="https://logo.clearbit.com/macom.com" alt="" loading="lazy" onerror="this.remove()">
+              <span>MACOM</span>
+            </div>
+            <div class="logo-pill siph"><span>nEye Systems</span></div>
+            <div class="logo-pill siph"><span>CScale</span></div>
+            <div class="logo-pill siph"><span>fJscaler</span></div>
+            <div class="logo-pill siph"><span>Brillink</span></div>
+            <div class="logo-pill siph"><span>LUXIC</span></div>
+            <div class="logo-seg-divider"></div>
+            <!-- Driver IC -->
+            <div class="logo-pill drv">
+              <img class="logo-img" src="https://logo.clearbit.com/focaltech.com" alt="" loading="lazy" onerror="this.remove()">
+              <span>FocalTech</span>
+            </div>
+            <div class="logo-pill drv"><span>UltraChip</span></div>
+            <div class="logo-pill drv"><span>ITH</span></div>
+            <div class="logo-pill drv">
+              <img class="logo-img" src="https://logo.clearbit.com/samsung.com" alt="" loading="lazy" onerror="this.remove()">
+              <span>SAMSUNG</span>
+            </div>
+            <div class="logo-pill drv"><span>TLI</span></div>
+            <div class="logo-pill drv">
+              <img class="logo-img" src="https://logo.clearbit.com/rohm.com" alt="" loading="lazy" onerror="this.remove()">
+              <span>ROHM</span>
+            </div>
+            <div class="logo-seg-divider"></div>
+            <!-- Micro LED / IoT -->
+            <div class="logo-pill disp">
+              <img class="logo-img" src="https://logo.clearbit.com/playnitride.com" alt="" loading="lazy" onerror="this.remove()">
+              <span>PlayNitride</span>
+            </div>
+            <div class="logo-pill disp">
+              <img class="logo-img" src="https://logo.clearbit.com/wiliot.com" alt="" loading="lazy" onerror="this.remove()">
+              <span>Wiliot</span>
+            </div>
+          </div>
+        </div>
 
         <!-- Silicon Photonics Context -->
         <div class="infographic" style="background: linear-gradient(135deg, #f3eeff 0%, #ede9fe 100%); border-color: var(--photon);">
@@ -919,6 +976,7 @@ const T = {
     'exp1-b3': '<strong>RCA &amp; CAPA:</strong> Led systematic root cause analysis of product and process issues using 8D/5-Why; drove CAPA closure and monitored key process parameters via SPC.',
     'exp1-b4': '<strong>Silicon Photonics Partnership:</strong> Partnered with leading domestic and international silicon photonics companies (TIA/PD) to develop, optimize, and qualify advanced packaging processes and device structures.',
     'exp1-b5': '<strong>Packaging Feasibility &amp; Process Design:</strong> Evaluated structure feasibility for COF/COG/Wire bonding products; reviewed IC pad design against bumping process constraints; maintained Control Plan for qualified products.',
+    'cust-logo-label': 'CUSTOMER PARTNERS',
     'siph-infograph-title': 'What Is Silicon Photonics &amp; Why It Matters',
     'siph-explain': 'Silicon photonics integrates optical components (waveguides, modulators, photodetectors) on standard CMOS-compatible silicon — enabling ultra-high-bandwidth, low-latency optical interconnects for AI data centers, 5G optical networks, LiDAR, and optical sensing. Packaging SiPh chips requires precision optical alignment tolerances (&lt;1 µm), heterogeneous integration of III-V materials, and tight control of thermal and mechanical stress — making the manufacturing challenge significantly more complex than conventional wire-bond or flip-chip packaging.',
     'pipe1-label': 'Customer NPI Request',
@@ -1125,6 +1183,7 @@ const T = {
     'exp1-b3': '<strong>RCA &amp; CAPA：</strong>以 8D/5-Why 主導產品及製程問題根因分析；驅動 CAPA 閉環，並以 SPC 持續監控關鍵製程參數。',
     'exp1-b4': '<strong>矽光子夥伴合作：</strong>與國內外頂尖矽光子公司（TIA/PD）合作，共同開發、最適化及認證先進封裝製程與元件結構。',
     'exp1-b5': '<strong>封裝結構可行性評估：</strong>評估 COF/COG/Wire bonding 產品結構可行性；審查 IC Pad 設計與 Bumping 製程限制的相容性；維護已認證產品的 Control Plan。',
+    'cust-logo-label': '客戶夥伴品牌',
     'siph-infograph-title': '矽光子是什麼，為何重要',
     'siph-explain': '矽光子將光學元件（光波導、調變器、光偵測器）整合於標準 CMOS 相容矽晶片上，為 AI 資料中心、5G 光網路、光達及光學感測提供超高頻寬、低延遲光互連平台。矽光子晶片封裝需要精密光學對準公差（&lt;1 µm）、III-V 族材料異質整合，以及熱應力與機械應力的嚴格管控——使其製造難度遠超傳統打線或覆晶封裝。',
     'pipe1-label': '客戶 NPI 需求',
