@@ -330,8 +330,7 @@
     <div class="sidebar-tagline" data-i18n-html="sidebar-tagline">
       Product Engineer · Chipbond Technology<br>
       M.S. · National Taiwan University (GPA 4.0/4.3)<br><br>
-      NPI &amp; volume production of <strong>silicon photonics</strong> products;
-      FIB/EDS failure analysis; customer Genba coordination; SPC &amp; CAPA execution.
+      Multi-product NPI &amp; HVM ramp (<strong>SiPh · Driver IC · Micro LED</strong>); FIB/EDS/AES failure analysis; customer technical interface; SPC &amp; CAPA.
     </div>
 
     <div class="photon-badge">
@@ -533,16 +532,31 @@
           <div class="project-date current" data-i18n="exp1-date">Jun 2026 – Present</div>
         </div>
         <div class="project-desc" data-i18n="exp1-desc">
-          Product engineering for advanced semiconductor packaging — silicon photonics NPI, multi-customer technical coordination, failure analysis, and production quality management.
+          End-to-end product engineering for semiconductor bumping — NPI, qualification, volume ramp, and HVM support across silicon photonics, Driver IC, Micro LED/AR display, and IoT product lines.
+        </div>
+
+        <!-- Customer segments -->
+        <div data-i18n-html="cust-grid" style="margin: 10px 0 14px; display:grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 8px;">
+          <div style="background:var(--photon-light); border:1px solid #c4b5fd; border-radius:8px; padding:8px 11px;">
+            <div style="font-size:0.68rem; font-weight:800; text-transform:uppercase; letter-spacing:0.07em; color:var(--photon); margin-bottom:4px;">🔮 Silicon Photonics TIA/PD</div>
+            <div style="font-size:0.76rem; color:var(--text); line-height:1.5;"><strong>MACOM, nEye Systems, CScale, fJscaler</strong> <span style="color:var(--muted)">(US)</span> · <strong>Brillink</strong> <span style="color:var(--muted)">(TW)</span> · <strong>LUXIC Technology</strong> <span style="color:var(--muted)">(KR)</span></div>
+          </div>
+          <div style="background:var(--accent-light); border:1px solid var(--border); border-radius:8px; padding:8px 11px;">
+            <div style="font-size:0.68rem; font-weight:800; text-transform:uppercase; letter-spacing:0.07em; color:var(--accent2); margin-bottom:4px;">🖥 Driver IC</div>
+            <div style="font-size:0.76rem; color:var(--text); line-height:1.5;"><strong>FocalTech, UltraChip, ITH</strong> <span style="color:var(--muted)">(TW)</span> · <strong>SAMSUNG, TLI</strong> <span style="color:var(--muted)">(KR)</span> · <strong>ROHM</strong> <span style="color:var(--muted)">(JP)</span></div>
+          </div>
+          <div style="background:#f0fdf4; border:1px solid #86efac; border-radius:8px; padding:8px 11px;">
+            <div style="font-size:0.68rem; font-weight:800; text-transform:uppercase; letter-spacing:0.07em; color:#15803d; margin-bottom:4px;">💡 Micro LED / AR &amp; IoT</div>
+            <div style="font-size:0.76rem; color:var(--text); line-height:1.5;"><strong>PlayNitride</strong> <span style="color:var(--muted)">(TW)</span> · <strong>Wiliot</strong> <span style="color:var(--muted)">(IoT)</span></div>
+          </div>
         </div>
 
         <ul class="project-list">
-          <li class="hot-item" data-i18n-html="exp1-b1"><strong>Silicon Photonics NPI:</strong> Coordinated new product introduction and volume production ramp for silicon photonics packaging products with multiple leading domestic and international customers — spanning product qualification, process window definition, and customer acceptance sign-off.</li>
-          <li class="hot-item" data-i18n-html="exp1-b2"><strong>Failure Analysis — FIB &amp; EDS:</strong> Conducted advanced failure analysis using Focused Ion Beam (FIB) cross-sectioning to expose defect interfaces and Energy Dispersive Spectroscopy (EDS) for elemental composition verification, identifying root causes of packaging defects at the material level.</li>
-          <li data-i18n-html="exp1-b3"><strong>Customer Genba &amp; Production Audits:</strong> Participated in on-site production line audits (Genba) with multiple domestic and international clients; represented Chipbond in technical discussions covering process capability, yield data, and corrective action plans.</li>
-          <li data-i18n-html="exp1-b4"><strong>Root Cause Analysis &amp; CAPA:</strong> Performed systematic RCA on product and process defects using structured 8D/5-Why methodology; defined and executed corrective and preventive actions (CAPA) to eliminate recurrence.</li>
-          <li data-i18n-html="exp1-b5"><strong>SPC &amp; Quality Management:</strong> Applied statistical process control (SPC) to monitor key process parameters; managed product reliability testing and qualification workflows to ensure HVM readiness.</li>
-          <li data-i18n-html="exp1-b6"><strong>Customer Complaint Resolution:</strong> Investigated customer complaints end-to-end — from defect replication and failure analysis to corrective action report submission and customer technical interface.</li>
+          <li class="hot-item" data-i18n-html="exp1-b1"><strong>NPI &amp; HVM Ramp:</strong> Managed end-to-end product engineering for semiconductor bumping across multiple product lines — NPI, process qualification, production ramp-up, and HVM support. Served as technical interface for customer complaints, Qualification Run / PQR management, and Genba production audits (English).</li>
+          <li class="hot-item" data-i18n-html="exp1-b2"><strong>Failure Analysis — FIB, EDS &amp; AES:</strong> Conducted advanced failure analysis using FIB cross-sectioning + EDS for defect localization and elemental verification; integrated SEM surface morphology and AES depth profiling for complex failure modes requiring multi-tool investigation.</li>
+          <li data-i18n-html="exp1-b3"><strong>RCA &amp; CAPA:</strong> Led systematic root cause analysis of product and process issues using 8D/5-Why; drove CAPA closure and monitored key process parameters via SPC.</li>
+          <li data-i18n-html="exp1-b4"><strong>Silicon Photonics Partnership:</strong> Partnered with leading domestic and international silicon photonics companies (TIA/PD) to develop, optimize, and qualify advanced packaging processes and device structures.</li>
+          <li data-i18n-html="exp1-b5"><strong>Packaging Feasibility &amp; Process Design:</strong> Evaluated structure feasibility for COF/COG/Wire bonding products; reviewed IC pad design against bumping process constraints; maintained Control Plan for qualified products.</li>
         </ul>
 
         <!-- Silicon Photonics Context -->
@@ -824,7 +838,7 @@ const T = {
     'nav-contact': 'Contact',
 
     // Sidebar
-    'sidebar-tagline': 'Product Engineer · Chipbond Technology<br>M.S. · National Taiwan University (GPA 4.0/4.3)<br><br>NPI &amp; volume production of <strong>silicon photonics</strong> products; FIB/EDS failure analysis; customer Genba coordination; SPC &amp; CAPA execution.',
+    'sidebar-tagline': 'Product Engineer · Chipbond Technology<br>M.S. · National Taiwan University (GPA 4.0/4.3)<br><br>Multi-product NPI &amp; HVM ramp (<strong>SiPh · Driver IC · Micro LED</strong>); FIB/EDS/AES failure analysis; customer technical interface; SPC &amp; CAPA.',
     'photon-badge-text': 'Silicon Photonics NPI<br>Domestic &amp; intl. customers',
     'sidebar-s-contact': 'Contact',
     'sidebar-location': 'Taiwan · Hsinchu / Taipei',
@@ -898,13 +912,13 @@ const T = {
     'exp1-title': 'Product Engineer <span class="badge photon">🔮 Silicon Photonics Highlight</span>',
     'exp1-org': 'Chipbond Technology Corporation (頎邦科技) · Bumping Business Unit',
     'exp1-date': 'Jun 2026 – Present',
-    'exp1-desc': 'Product engineering for advanced semiconductor packaging — silicon photonics NPI, multi-customer technical coordination, failure analysis, and production quality management.',
-    'exp1-b1': '<strong>Silicon Photonics NPI:</strong> Coordinated new product introduction and volume production ramp for silicon photonics packaging products with multiple leading domestic and international customers — spanning product qualification, process window definition, and customer acceptance sign-off.',
-    'exp1-b2': '<strong>Failure Analysis — FIB &amp; EDS:</strong> Conducted advanced failure analysis using Focused Ion Beam (FIB) cross-sectioning to expose defect interfaces and Energy Dispersive Spectroscopy (EDS) for elemental composition verification, identifying root causes of packaging defects at the material level.',
-    'exp1-b3': '<strong>Customer Genba &amp; Production Audits:</strong> Participated in on-site production line audits (Genba) with multiple domestic and international clients; represented Chipbond in technical discussions covering process capability, yield data, and corrective action plans.',
-    'exp1-b4': '<strong>Root Cause Analysis &amp; CAPA:</strong> Performed systematic RCA on product and process defects using structured 8D/5-Why methodology; defined and executed corrective and preventive actions (CAPA) to eliminate recurrence.',
-    'exp1-b5': '<strong>SPC &amp; Quality Management:</strong> Applied statistical process control (SPC) to monitor key process parameters; managed product reliability testing and qualification workflows to ensure HVM readiness.',
-    'exp1-b6': '<strong>Customer Complaint Resolution:</strong> Investigated customer complaints end-to-end — from defect replication and failure analysis to corrective action report submission and customer technical interface.',
+    'exp1-desc': 'End-to-end product engineering for semiconductor bumping — NPI, qualification, volume ramp, and HVM support across silicon photonics, Driver IC, Micro LED/AR display, and IoT product lines.',
+    'cust-grid': '<div style="margin:10px 0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:8px;"><div style="background:var(--photon-light);border:1px solid #c4b5fd;border-radius:8px;padding:8px 11px;"><div style="font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;color:var(--photon);margin-bottom:4px;">🔮 Silicon Photonics TIA/PD</div><div style="font-size:0.76rem;color:var(--text);line-height:1.5;"><strong>MACOM, nEye Systems, CScale, fJscaler</strong> <span style="color:var(--muted)">(US)</span> · <strong>Brillink</strong> <span style="color:var(--muted)">(TW)</span> · <strong>LUXIC Technology</strong> <span style="color:var(--muted)">(KR)</span></div></div><div style="background:var(--accent-light);border:1px solid var(--border);border-radius:8px;padding:8px 11px;"><div style="font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;color:var(--accent2);margin-bottom:4px;">🖥 Driver IC</div><div style="font-size:0.76rem;color:var(--text);line-height:1.5;"><strong>FocalTech, UltraChip, ITH</strong> <span style="color:var(--muted)">(TW)</span> · <strong>SAMSUNG, TLI</strong> <span style="color:var(--muted)">(KR)</span> · <strong>ROHM</strong> <span style="color:var(--muted)">(JP)</span></div></div><div style="background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:8px 11px;"><div style="font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;color:#15803d;margin-bottom:4px;">💡 Micro LED / AR &amp; IoT</div><div style="font-size:0.76rem;color:var(--text);line-height:1.5;"><strong>PlayNitride</strong> <span style="color:var(--muted)">(TW)</span> · <strong>Wiliot</strong> <span style="color:var(--muted)">(IoT)</span></div></div></div>',
+    'exp1-b1': '<strong>NPI &amp; HVM Ramp:</strong> Managed end-to-end product engineering for semiconductor bumping across multiple product lines — NPI, process qualification, production ramp-up, and HVM support. Served as technical interface for customer complaints, Qualification Run / PQR management, and Genba production audits (English).',
+    'exp1-b2': '<strong>Failure Analysis — FIB, EDS &amp; AES:</strong> Conducted advanced failure analysis using FIB cross-sectioning + EDS for defect localization and elemental verification; integrated SEM surface morphology and AES depth profiling for complex failure modes requiring multi-tool investigation.',
+    'exp1-b3': '<strong>RCA &amp; CAPA:</strong> Led systematic root cause analysis of product and process issues using 8D/5-Why; drove CAPA closure and monitored key process parameters via SPC.',
+    'exp1-b4': '<strong>Silicon Photonics Partnership:</strong> Partnered with leading domestic and international silicon photonics companies (TIA/PD) to develop, optimize, and qualify advanced packaging processes and device structures.',
+    'exp1-b5': '<strong>Packaging Feasibility &amp; Process Design:</strong> Evaluated structure feasibility for COF/COG/Wire bonding products; reviewed IC pad design against bumping process constraints; maintained Control Plan for qualified products.',
     'siph-infograph-title': 'What Is Silicon Photonics &amp; Why It Matters',
     'siph-explain': 'Silicon photonics integrates optical components (waveguides, modulators, photodetectors) on standard CMOS-compatible silicon — enabling ultra-high-bandwidth, low-latency optical interconnects for AI data centers, 5G optical networks, LiDAR, and optical sensing. Packaging SiPh chips requires precision optical alignment tolerances (&lt;1 µm), heterogeneous integration of III-V materials, and tight control of thermal and mechanical stress — making the manufacturing challenge significantly more complex than conventional wire-bond or flip-chip packaging.',
     'pipe1-label': 'Customer NPI Request',
@@ -1030,7 +1044,7 @@ const T = {
     'nav-contact': '聯絡',
 
     // Sidebar
-    'sidebar-tagline': '產品工程師 · 頎邦科技<br>理學碩士 · 國立臺灣大學（GPA 4.0/4.3）<br><br><strong>矽光子</strong>產品 NPI 及量產；FIB/EDS 失效分析；客戶現場協調；SPC 與 CAPA 執行。',
+    'sidebar-tagline': '產品工程師 · 頎邦科技<br>理學碩士 · 國立臺灣大學（GPA 4.0/4.3）<br><br>多產品線 NPI &amp; HVM 爬坡（<strong>矽光子 · Driver IC · Micro LED</strong>）；FIB/EDS/AES 失效分析；英文客戶技術界面；SPC &amp; CAPA。',
     'photon-badge-text': '矽光子 NPI<br>國內外頂尖客戶',
     'sidebar-s-contact': '聯絡方式',
     'sidebar-location': '台灣 · 新竹 / 台北',
@@ -1104,13 +1118,13 @@ const T = {
     'exp1-title': '產品工程師 <span class="badge photon">🔮 矽光子亮點</span>',
     'exp1-org': '頎邦科技（Chipbond Technology） · Bumping 事業部',
     'exp1-date': '2026年6月 – 現在',
-    'exp1-desc': '先進半導體封裝產品工程——矽光子 NPI、多客戶技術協調、失效分析、量產品質管理。',
-    'exp1-b1': '<strong>矽光子 NPI：</strong>統籌矽光子封裝產品的新產品導入及量產爬坡，服務多家國內外頂尖客戶——涵蓋產品認證、製程窗口設定，以及客戶驗收簽核。',
-    'exp1-b2': '<strong>失效分析 — FIB 與 EDS：</strong>以聚焦離子束（FIB）截面技術曝露缺陷界面，並利用能量散射光譜儀（EDS）進行元素組成核實，在材料層面定位封裝缺陷根因。',
-    'exp1-b3': '<strong>客戶現場稽核：</strong>參與多家國內外客戶的生產線現場稽核（Genba）；代表頎邦進行製程能力、良率數據及矯正行動計畫的技術溝通。',
-    'exp1-b4': '<strong>根因分析與 CAPA：</strong>以 8D/5-Why 系統性方法對產品及製程缺陷執行 RCA；制定並實施矯正及預防措施（CAPA）以防止再發。',
-    'exp1-b5': '<strong>SPC 與品質管理：</strong>應用統計製程管制（SPC）監控關鍵製程參數；管理產品可靠度測試與認證流程以確保量產就緒狀態（HVM readiness）。',
-    'exp1-b6': '<strong>客訴處理：</strong>端對端調查客訴——從缺陷重現、失效分析到矯正行動報告提交及客戶技術界面溝通。',
+    'exp1-desc': '全程負責半導體 Bumping 製程產品工程——NPI、製程認證、量產爬坡及 HVM 支援，涵蓋矽光子、Driver IC、Micro LED/AR 顯示、IoT 等多元產品線。',
+    'cust-grid': '<div style="margin:10px 0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:8px;"><div style="background:var(--photon-light);border:1px solid #c4b5fd;border-radius:8px;padding:8px 11px;"><div style="font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;color:var(--photon);margin-bottom:4px;">🔮 矽光子 TIA/PD</div><div style="font-size:0.76rem;color:var(--text);line-height:1.5;"><strong>MACOM, nEye Systems, CScale, fJscaler</strong> <span style="color:var(--muted)">（美）</span> · <strong>Brillink</strong> <span style="color:var(--muted)">（台）</span> · <strong>LUXIC Technology</strong> <span style="color:var(--muted)">（韓）</span></div></div><div style="background:var(--accent-light);border:1px solid var(--border);border-radius:8px;padding:8px 11px;"><div style="font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;color:var(--accent2);margin-bottom:4px;">🖥 Driver IC</div><div style="font-size:0.76rem;color:var(--text);line-height:1.5;"><strong>FocalTech, UltraChip, ITH</strong> <span style="color:var(--muted)">（台）</span> · <strong>SAMSUNG, TLI</strong> <span style="color:var(--muted)">（韓）</span> · <strong>ROHM</strong> <span style="color:var(--muted)">（日）</span></div></div><div style="background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:8px 11px;"><div style="font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;color:#15803d;margin-bottom:4px;">💡 Micro LED / AR &amp; IoT</div><div style="font-size:0.76rem;color:var(--text);line-height:1.5;"><strong>PlayNitride</strong> <span style="color:var(--muted)">（台）</span> · <strong>Wiliot</strong> <span style="color:var(--muted)">（IoT）</span></div></div></div>',
+    'exp1-b1': '<strong>NPI &amp; 量產爬坡：</strong>負責多條產品線半導體 Bumping 製程的全程產品工程管理——NPI、製程認證、量產爬坡及 HVM 支援；擔任英文客戶技術界面，主導客訴調查、Qualification Run / PQR 管理及 Genba 量產稽核。',
+    'exp1-b2': '<strong>失效分析 — FIB、EDS 與 AES：</strong>以 FIB 截面 + EDS 進行缺陷定位與元素驗證；複雜案例整合 SEM 表面形貌及 AES 深度剖析，執行多工具交叉驗證。',
+    'exp1-b3': '<strong>RCA &amp; CAPA：</strong>以 8D/5-Why 主導產品及製程問題根因分析；驅動 CAPA 閉環，並以 SPC 持續監控關鍵製程參數。',
+    'exp1-b4': '<strong>矽光子夥伴合作：</strong>與國內外頂尖矽光子公司（TIA/PD）合作，共同開發、最適化及認證先進封裝製程與元件結構。',
+    'exp1-b5': '<strong>封裝結構可行性評估：</strong>評估 COF/COG/Wire bonding 產品結構可行性；審查 IC Pad 設計與 Bumping 製程限制的相容性；維護已認證產品的 Control Plan。',
     'siph-infograph-title': '矽光子是什麼，為何重要',
     'siph-explain': '矽光子將光學元件（光波導、調變器、光偵測器）整合於標準 CMOS 相容矽晶片上，為 AI 資料中心、5G 光網路、光達及光學感測提供超高頻寬、低延遲光互連平台。矽光子晶片封裝需要精密光學對準公差（&lt;1 µm）、III-V 族材料異質整合，以及熱應力與機械應力的嚴格管控——使其製造難度遠超傳統打線或覆晶封裝。',
     'pipe1-label': '客戶 NPI 需求',
