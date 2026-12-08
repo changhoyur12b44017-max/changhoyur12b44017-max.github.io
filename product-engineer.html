@@ -289,11 +289,12 @@
     .logo-groups-wrap { margin: 14px 0 10px; padding: 14px 16px; background: linear-gradient(135deg, #f8fafd 0%, #f0f4fb 100%); border: 1px solid var(--border); border-radius: 10px; }
     .logo-groups-title { font-size: 0.63rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 10px; }
     .logo-groups { display: flex; gap: 10px; flex-wrap: wrap; }
-    .logo-group { flex: 1; min-width: 150px; border-radius: 9px; padding: 10px 14px 14px; }
-    .logo-group.siph { background: var(--photon-light); border: 1.5px solid #c4b5fd; }
-    .logo-group.drv { background: var(--accent-light); border: 1.5px solid var(--accent2); }
-    .logo-group.micro { background: #f0fdf4; border: 1.5px solid #86efac; }
-    .logo-group.iot { background: #fff7ed; border: 1.5px solid #fed7aa; }
+    .logo-group { flex: 1; min-width: 150px; border-radius: 9px; padding: 10px 14px 14px; background: white; }
+    .logo-group.siph { border: 1.5px solid #c4b5fd; }
+    .logo-group.drv { border: 1.5px solid var(--accent2); }
+    .logo-group.micro { border: 1.5px solid #86efac; }
+    .logo-group.iot { border: 1.5px solid #fed7aa; }
+    .logo-group-small { display: flex; gap: 10px; flex: 1; min-width: 150px; }
     .logo-group-label { font-size: 0.6rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 10px; }
     .logo-group.siph .logo-group-label { color: var(--photon); }
     .logo-group.drv .logo-group-label { color: var(--accent2); }
@@ -603,16 +604,18 @@
                 <img src="logos/rohm.png" alt="ROHM" loading="lazy">
               </div>
             </div>
-            <div class="logo-group micro">
-              <div class="logo-group-label">💡 Micro LED</div>
-              <div class="logo-group-logos">
-                <img src="logos/playnitride.png" alt="PlayNitride" loading="lazy">
+            <div class="logo-group-small">
+              <div class="logo-group micro">
+                <div class="logo-group-label">💡 Micro LED</div>
+                <div class="logo-group-logos">
+                  <img src="logos/playnitride.png" alt="PlayNitride" loading="lazy">
+                </div>
               </div>
-            </div>
-            <div class="logo-group iot">
-              <div class="logo-group-label">📡 AR &amp; IoT</div>
-              <div class="logo-group-logos">
-                <img src="logos/wiliot.png" alt="Wiliot" loading="lazy">
+              <div class="logo-group iot">
+                <div class="logo-group-label">📡 AR &amp; IoT</div>
+                <div class="logo-group-logos">
+                  <img src="logos/wiliot.png" alt="Wiliot" loading="lazy">
+                </div>
               </div>
             </div>
           </div>
