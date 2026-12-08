@@ -288,20 +288,20 @@
     /* ── LOGO GROUPS ── */
     .logo-groups-wrap { margin: 14px 0 10px; padding: 14px 16px; background: linear-gradient(135deg, #f8fafd 0%, #f0f4fb 100%); border: 1px solid var(--border); border-radius: 10px; }
     .logo-groups-title { font-size: 0.63rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 10px; }
-    .logo-groups { display: flex; gap: 10px; flex-wrap: wrap; }
-    .logo-group { flex: 1; min-width: 150px; border-radius: 9px; padding: 10px 14px 14px; background: white; }
+    .logo-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .logo-group-small { display: contents; }
+    .logo-group { border-radius: 9px; padding: 10px 14px 14px; background: white; }
     .logo-group.siph { border: 1.5px solid #c4b5fd; }
     .logo-group.drv { border: 1.5px solid var(--accent2); }
     .logo-group.micro { border: 1.5px solid #86efac; }
     .logo-group.iot { border: 1.5px solid #fed7aa; }
-    .logo-group-small { display: flex; gap: 10px; flex: 1; min-width: 150px; }
     .logo-group-label { font-size: 0.6rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 10px; }
     .logo-group.siph .logo-group-label { color: var(--photon); }
     .logo-group.drv .logo-group-label { color: var(--accent2); }
     .logo-group.micro .logo-group-label { color: #16a34a; }
     .logo-group.iot .logo-group-label { color: #ea580c; }
-    .logo-group-logos { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
-    .logo-group-logos img { max-height: 38px; max-width: 110px; width: auto; object-fit: contain; display: block; transition: transform 0.15s ease; }
+    .logo-group-logos { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+    .logo-group-logos img { max-height: 30px; max-width: 88px; width: auto; object-fit: contain; display: block; transition: transform 0.15s ease; }
     .logo-group-logos img:hover { transform: scale(1.06); }
 
     /* ── FOOTER ── */
