@@ -285,20 +285,23 @@
     .contact-btn.primary { background: var(--accent); color: white; }
     .contact-btn.primary:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(26,58,92,0.3); }
 
-    /* ── LOGO STRIP ── */
-    .logo-strip-wrap { margin: 14px 0 10px; padding: 14px 16px; background: linear-gradient(135deg, #f8fafd 0%, #f0f4fb 100%); border: 1px solid var(--border); border-radius: 10px; }
-    .logo-strip-label { font-size: 0.63rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 10px; }
-    .logo-strip { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .logo-pill { display: inline-flex; align-items: center; justify-content: center; height: 60px; min-width: 110px; padding: 0 16px; background: white; border: 1.5px solid #dde4ef; border-radius: 8px; font-size: 0.72rem; font-weight: 700; color: #8899b2; letter-spacing: 0.04em; white-space: nowrap; transition: all 0.2s ease; cursor: default; user-select: none; }
-    .logo-pill:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,0.13); }
-    .logo-pill.siph { border-top: 3px solid var(--photon); }
-    .logo-pill.siph:hover { border-color: var(--photon); background: var(--photon-light); }
-    .logo-pill.drv { border-top: 3px solid var(--accent2); }
-    .logo-pill.drv:hover { border-color: var(--accent2); background: var(--accent-light); }
-    .logo-pill.disp { border-top: 3px solid #16a34a; }
-    .logo-pill.disp:hover { border-color: #16a34a; background: #f0fdf4; }
-    .logo-pill img.logo-img { max-height: 42px; max-width: 120px; width: auto; object-fit: contain; display: block; }
-    .logo-seg-divider { width: 1px; height: 50px; background: var(--border); margin: 0 4px; }
+    /* ── LOGO GROUPS ── */
+    .logo-groups-wrap { margin: 14px 0 10px; padding: 14px 16px; background: linear-gradient(135deg, #f8fafd 0%, #f0f4fb 100%); border: 1px solid var(--border); border-radius: 10px; }
+    .logo-groups-title { font-size: 0.63rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 10px; }
+    .logo-groups { display: flex; gap: 10px; flex-wrap: wrap; }
+    .logo-group { flex: 1; min-width: 150px; border-radius: 9px; padding: 10px 14px 14px; }
+    .logo-group.siph { background: var(--photon-light); border: 1.5px solid #c4b5fd; }
+    .logo-group.drv { background: var(--accent-light); border: 1.5px solid var(--accent2); }
+    .logo-group.micro { background: #f0fdf4; border: 1.5px solid #86efac; }
+    .logo-group.iot { background: #fff7ed; border: 1.5px solid #fed7aa; }
+    .logo-group-label { font-size: 0.6rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 10px; }
+    .logo-group.siph .logo-group-label { color: var(--photon); }
+    .logo-group.drv .logo-group-label { color: var(--accent2); }
+    .logo-group.micro .logo-group-label { color: #16a34a; }
+    .logo-group.iot .logo-group-label { color: #ea580c; }
+    .logo-group-logos { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
+    .logo-group-logos img { max-height: 38px; max-width: 110px; width: auto; object-fit: contain; display: block; transition: transform 0.15s ease; }
+    .logo-group-logos img:hover { transform: scale(1.06); }
 
     /* ── FOOTER ── */
     footer { background: var(--footer-bg); border-top: 1px solid var(--border); text-align: center; padding: 22px; font-size: 0.76rem; color: var(--muted); }
@@ -553,7 +556,7 @@
         <!-- Customer segments -->
         <div data-i18n-html="cust-grid" style="margin: 10px 0 14px; display:grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 8px;">
           <div style="background:var(--photon-light); border:1px solid #c4b5fd; border-radius:8px; padding:8px 11px;">
-            <div style="font-size:0.68rem; font-weight:800; text-transform:uppercase; letter-spacing:0.07em; color:var(--photon); margin-bottom:4px;">🔮 Silicon Photonics TIA/PD</div>
+            <div style="font-size:0.68rem; font-weight:800; text-transform:uppercase; letter-spacing:0.07em; color:var(--photon); margin-bottom:4px;">🔮 Silicon Photonics PIC</div>
             <div style="font-size:0.76rem; color:var(--text); line-height:1.5;"><strong>MACOM, nEye Systems, CScale, fJscaler</strong> <span style="color:var(--muted)">(US)</span> · <strong>Brillink</strong> <span style="color:var(--muted)">(TW)</span> · <strong>LUXIC Technology</strong> <span style="color:var(--muted)">(KR)</span></div>
           </div>
           <div style="background:var(--accent-light); border:1px solid var(--border); border-radius:8px; padding:8px 11px;">
@@ -570,33 +573,48 @@
           <li class="hot-item" data-i18n-html="exp1-b1"><strong>NPI &amp; HVM Ramp:</strong> Managed end-to-end product engineering for semiconductor bumping across multiple product lines — NPI, process qualification, production ramp-up, and HVM support. Served as technical interface for customer complaints, Qualification Run / PQR management, and Genba production audits (English).</li>
           <li class="hot-item" data-i18n-html="exp1-b2"><strong>Failure Analysis — FIB, EDS &amp; AES:</strong> Conducted advanced failure analysis using FIB cross-sectioning + EDS for defect localization and elemental verification; integrated SEM surface morphology and AES depth profiling for complex failure modes requiring multi-tool investigation.</li>
           <li data-i18n-html="exp1-b3"><strong>RCA &amp; CAPA:</strong> Led systematic root cause analysis of product and process issues using 8D/5-Why; drove CAPA closure and monitored key process parameters via SPC.</li>
-          <li data-i18n-html="exp1-b4"><strong>Silicon Photonics Partnership:</strong> Partnered with leading domestic and international silicon photonics companies (TIA/PD) to develop, optimize, and qualify advanced packaging processes and device structures.</li>
+          <li data-i18n-html="exp1-b4"><strong>Silicon Photonics Partnership:</strong> Partnered with leading domestic and international silicon photonics companies (PIC) to develop, optimize, and qualify advanced packaging processes and device structures.</li>
           <li data-i18n-html="exp1-b5"><strong>Packaging Feasibility &amp; Process Design:</strong> Evaluated structure feasibility for COF/COG/Wire bonding products; reviewed IC pad design against bumping process constraints; maintained Control Plan for qualified products.</li>
         </ul>
 
-        <!-- Customer Logo Strip -->
-        <div class="logo-strip-wrap">
-          <div class="logo-strip-label" data-i18n="cust-logo-label">CUSTOMER PARTNERS</div>
-          <div class="logo-strip">
-            <!-- Silicon Photonics TIA/PD -->
-            <div class="logo-pill siph"><img class="logo-img" src="logos/macom.jpg" alt="MACOM" loading="lazy"></div>
-            <div class="logo-pill siph"><img class="logo-img" src="logos/neye.png" alt="nEye Systems" loading="lazy"></div>
-            <div class="logo-pill siph" style="font-size:0.72rem;">CScale</div>
-            <div class="logo-pill siph"><img class="logo-img" src="logos/fjscaler.jpg" alt="fjScaler" loading="lazy"></div>
-            <div class="logo-pill siph"><img class="logo-img" src="logos/brillink.png" alt="Brillink" loading="lazy"></div>
-            <div class="logo-pill siph"><img class="logo-img" src="logos/luxic.jpg" alt="LUXIC" loading="lazy"></div>
-            <div class="logo-seg-divider"></div>
-            <!-- Driver IC -->
-            <div class="logo-pill drv"><img class="logo-img" src="logos/focaltech.jpg" alt="FocalTech" loading="lazy"></div>
-            <div class="logo-pill drv"><img class="logo-img" src="logos/ultrachip.png" alt="UltraChip" loading="lazy"></div>
-            <div class="logo-pill drv"><img class="logo-img" src="logos/ilitek.png" alt="ILITEK" loading="lazy"></div>
-            <div class="logo-pill drv"><img class="logo-img" src="logos/samsung.jpg" alt="SAMSUNG" loading="lazy"></div>
-            <div class="logo-pill drv"><img class="logo-img" src="logos/tli.jpg" alt="TLI" loading="lazy"></div>
-            <div class="logo-pill drv"><img class="logo-img" src="logos/rohm.png" alt="ROHM" loading="lazy"></div>
-            <div class="logo-seg-divider"></div>
-            <!-- Micro LED / IoT -->
-            <div class="logo-pill disp"><img class="logo-img" src="logos/playnitride.png" alt="PlayNitride" loading="lazy"></div>
-            <div class="logo-pill disp"><img class="logo-img" src="logos/wiliot.png" alt="Wiliot" loading="lazy"></div>
+        <!-- Customer Logo Groups -->
+        <div class="logo-groups-wrap">
+          <div class="logo-groups-title" data-i18n="cust-logo-label">CUSTOMER PARTNERS</div>
+          <div class="logo-groups">
+            <div class="logo-group siph">
+              <div class="logo-group-label">🔮 Silicon Photonics PIC</div>
+              <div class="logo-group-logos">
+                <img src="logos/macom.png" alt="MACOM" loading="lazy">
+                <img src="logos/neye.png" alt="nEye Systems" loading="lazy">
+                <img src="logos/cscale.png" alt="CScale" loading="lazy">
+                <img src="logos/fjscaler.png" alt="fjScaler" loading="lazy">
+                <img src="logos/brillink.png" alt="Brillink" loading="lazy">
+                <img src="logos/luxic.png" alt="LUXIC" loading="lazy">
+              </div>
+            </div>
+            <div class="logo-group drv">
+              <div class="logo-group-label">🖥 Driver IC</div>
+              <div class="logo-group-logos">
+                <img src="logos/focaltech.png" alt="FocalTech" loading="lazy">
+                <img src="logos/ultrachip.png" alt="UltraChip" loading="lazy">
+                <img src="logos/ilitek.png" alt="ILITEK" loading="lazy">
+                <img src="logos/samsung.png" alt="SAMSUNG" loading="lazy">
+                <img src="logos/tli.png" alt="TLI" loading="lazy">
+                <img src="logos/rohm.png" alt="ROHM" loading="lazy">
+              </div>
+            </div>
+            <div class="logo-group micro">
+              <div class="logo-group-label">💡 Micro LED</div>
+              <div class="logo-group-logos">
+                <img src="logos/playnitride.png" alt="PlayNitride" loading="lazy">
+              </div>
+            </div>
+            <div class="logo-group iot">
+              <div class="logo-group-label">📡 AR &amp; IoT</div>
+              <div class="logo-group-logos">
+                <img src="logos/wiliot.png" alt="Wiliot" loading="lazy">
+              </div>
+            </div>
           </div>
         </div>
 
@@ -954,11 +972,11 @@ const T = {
     'exp1-org': 'Chipbond Technology Corporation (頎邦科技) · Bumping Business Unit',
     'exp1-date': 'Jun 2026 – Present',
     'exp1-desc': 'End-to-end product engineering for semiconductor bumping — NPI, qualification, volume ramp, and HVM support across silicon photonics, Driver IC, Micro LED/AR display, and IoT product lines.',
-    'cust-grid': '<div style="margin:10px 0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:8px;"><div style="background:var(--photon-light);border:1px solid #c4b5fd;border-radius:8px;padding:8px 11px;"><div style="font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;color:var(--photon);margin-bottom:4px;">🔮 Silicon Photonics TIA/PD</div><div style="font-size:0.76rem;color:var(--text);line-height:1.5;"><strong>MACOM, nEye Systems, CScale, fJscaler</strong> <span style="color:var(--muted)">(US)</span> · <strong>Brillink</strong> <span style="color:var(--muted)">(TW)</span> · <strong>LUXIC Technology</strong> <span style="color:var(--muted)">(KR)</span></div></div><div style="background:var(--accent-light);border:1px solid var(--border);border-radius:8px;padding:8px 11px;"><div style="font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;color:var(--accent2);margin-bottom:4px;">🖥 Driver IC</div><div style="font-size:0.76rem;color:var(--text);line-height:1.5;"><strong>FocalTech, UltraChip, ITH</strong> <span style="color:var(--muted)">(TW)</span> · <strong>SAMSUNG, TLI</strong> <span style="color:var(--muted)">(KR)</span> · <strong>ROHM</strong> <span style="color:var(--muted)">(JP)</span></div></div><div style="background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:8px 11px;"><div style="font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;color:#15803d;margin-bottom:4px;">💡 Micro LED / AR &amp; IoT</div><div style="font-size:0.76rem;color:var(--text);line-height:1.5;"><strong>PlayNitride</strong> <span style="color:var(--muted)">(TW)</span> · <strong>Wiliot</strong> <span style="color:var(--muted)">(IoT)</span></div></div></div>',
+    'cust-grid': '<div style="margin:10px 0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:8px;"><div style="background:var(--photon-light);border:1px solid #c4b5fd;border-radius:8px;padding:8px 11px;"><div style="font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;color:var(--photon);margin-bottom:4px;">🔮 Silicon Photonics PIC</div><div style="font-size:0.76rem;color:var(--text);line-height:1.5;"><strong>MACOM, nEye Systems, CScale, fJscaler</strong> <span style="color:var(--muted)">(US)</span> · <strong>Brillink</strong> <span style="color:var(--muted)">(TW)</span> · <strong>LUXIC Technology</strong> <span style="color:var(--muted)">(KR)</span></div></div><div style="background:var(--accent-light);border:1px solid var(--border);border-radius:8px;padding:8px 11px;"><div style="font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;color:var(--accent2);margin-bottom:4px;">🖥 Driver IC</div><div style="font-size:0.76rem;color:var(--text);line-height:1.5;"><strong>FocalTech, UltraChip, ITH</strong> <span style="color:var(--muted)">(TW)</span> · <strong>SAMSUNG, TLI</strong> <span style="color:var(--muted)">(KR)</span> · <strong>ROHM</strong> <span style="color:var(--muted)">(JP)</span></div></div><div style="background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:8px 11px;"><div style="font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;color:#15803d;margin-bottom:4px;">💡 Micro LED / AR &amp; IoT</div><div style="font-size:0.76rem;color:var(--text);line-height:1.5;"><strong>PlayNitride</strong> <span style="color:var(--muted)">(TW)</span> · <strong>Wiliot</strong> <span style="color:var(--muted)">(IoT)</span></div></div></div>',
     'exp1-b1': '<strong>NPI &amp; HVM Ramp:</strong> Managed end-to-end product engineering for semiconductor bumping across multiple product lines — NPI, process qualification, production ramp-up, and HVM support. Served as technical interface for customer complaints, Qualification Run / PQR management, and Genba production audits (English).',
     'exp1-b2': '<strong>Failure Analysis — FIB, EDS &amp; AES:</strong> Conducted advanced failure analysis using FIB cross-sectioning + EDS for defect localization and elemental verification; integrated SEM surface morphology and AES depth profiling for complex failure modes requiring multi-tool investigation.',
     'exp1-b3': '<strong>RCA &amp; CAPA:</strong> Led systematic root cause analysis of product and process issues using 8D/5-Why; drove CAPA closure and monitored key process parameters via SPC.',
-    'exp1-b4': '<strong>Silicon Photonics Partnership:</strong> Partnered with leading domestic and international silicon photonics companies (TIA/PD) to develop, optimize, and qualify advanced packaging processes and device structures.',
+    'exp1-b4': '<strong>Silicon Photonics Partnership:</strong> Partnered with leading domestic and international silicon photonics companies (PIC) to develop, optimize, and qualify advanced packaging processes and device structures.',
     'exp1-b5': '<strong>Packaging Feasibility &amp; Process Design:</strong> Evaluated structure feasibility for COF/COG/Wire bonding products; reviewed IC pad design against bumping process constraints; maintained Control Plan for qualified products.',
     'cust-logo-label': 'CUSTOMER PARTNERS',
     'siph-infograph-title': 'What Is Silicon Photonics &amp; Why It Matters',
@@ -1161,11 +1179,11 @@ const T = {
     'exp1-org': '頎邦科技（Chipbond Technology） · Bumping 事業部',
     'exp1-date': '2026年6月 – 現在',
     'exp1-desc': '全程負責半導體 Bumping 製程產品工程——NPI、製程認證、量產爬坡及 HVM 支援，涵蓋矽光子、Driver IC、Micro LED/AR 顯示、IoT 等多元產品線。',
-    'cust-grid': '<div style="margin:10px 0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:8px;"><div style="background:var(--photon-light);border:1px solid #c4b5fd;border-radius:8px;padding:8px 11px;"><div style="font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;color:var(--photon);margin-bottom:4px;">🔮 矽光子 TIA/PD</div><div style="font-size:0.76rem;color:var(--text);line-height:1.5;"><strong>MACOM, nEye Systems, CScale, fJscaler</strong> <span style="color:var(--muted)">（美）</span> · <strong>Brillink</strong> <span style="color:var(--muted)">（台）</span> · <strong>LUXIC Technology</strong> <span style="color:var(--muted)">（韓）</span></div></div><div style="background:var(--accent-light);border:1px solid var(--border);border-radius:8px;padding:8px 11px;"><div style="font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;color:var(--accent2);margin-bottom:4px;">🖥 Driver IC</div><div style="font-size:0.76rem;color:var(--text);line-height:1.5;"><strong>FocalTech, UltraChip, ITH</strong> <span style="color:var(--muted)">（台）</span> · <strong>SAMSUNG, TLI</strong> <span style="color:var(--muted)">（韓）</span> · <strong>ROHM</strong> <span style="color:var(--muted)">（日）</span></div></div><div style="background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:8px 11px;"><div style="font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;color:#15803d;margin-bottom:4px;">💡 Micro LED / AR &amp; IoT</div><div style="font-size:0.76rem;color:var(--text);line-height:1.5;"><strong>PlayNitride</strong> <span style="color:var(--muted)">（台）</span> · <strong>Wiliot</strong> <span style="color:var(--muted)">（IoT）</span></div></div></div>',
+    'cust-grid': '<div style="margin:10px 0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:8px;"><div style="background:var(--photon-light);border:1px solid #c4b5fd;border-radius:8px;padding:8px 11px;"><div style="font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;color:var(--photon);margin-bottom:4px;">🔮 矽光子 PIC</div><div style="font-size:0.76rem;color:var(--text);line-height:1.5;"><strong>MACOM, nEye Systems, CScale, fJscaler</strong> <span style="color:var(--muted)">（美）</span> · <strong>Brillink</strong> <span style="color:var(--muted)">（台）</span> · <strong>LUXIC Technology</strong> <span style="color:var(--muted)">（韓）</span></div></div><div style="background:var(--accent-light);border:1px solid var(--border);border-radius:8px;padding:8px 11px;"><div style="font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;color:var(--accent2);margin-bottom:4px;">🖥 Driver IC</div><div style="font-size:0.76rem;color:var(--text);line-height:1.5;"><strong>FocalTech, UltraChip, ITH</strong> <span style="color:var(--muted)">（台）</span> · <strong>SAMSUNG, TLI</strong> <span style="color:var(--muted)">（韓）</span> · <strong>ROHM</strong> <span style="color:var(--muted)">（日）</span></div></div><div style="background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:8px 11px;"><div style="font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;color:#15803d;margin-bottom:4px;">💡 Micro LED / AR &amp; IoT</div><div style="font-size:0.76rem;color:var(--text);line-height:1.5;"><strong>PlayNitride</strong> <span style="color:var(--muted)">（台）</span> · <strong>Wiliot</strong> <span style="color:var(--muted)">（IoT）</span></div></div></div>',
     'exp1-b1': '<strong>NPI &amp; 量產爬坡：</strong>負責多條產品線半導體 Bumping 製程的全程產品工程管理——NPI、製程認證、量產爬坡及 HVM 支援；擔任英文客戶技術界面，主導客訴調查、Qualification Run / PQR 管理及 Genba 量產稽核。',
     'exp1-b2': '<strong>失效分析 — FIB、EDS 與 AES：</strong>以 FIB 截面 + EDS 進行缺陷定位與元素驗證；複雜案例整合 SEM 表面形貌及 AES 深度剖析，執行多工具交叉驗證。',
     'exp1-b3': '<strong>RCA &amp; CAPA：</strong>以 8D/5-Why 主導產品及製程問題根因分析；驅動 CAPA 閉環，並以 SPC 持續監控關鍵製程參數。',
-    'exp1-b4': '<strong>矽光子夥伴合作：</strong>與國內外頂尖矽光子公司（TIA/PD）合作，共同開發、最適化及認證先進封裝製程與元件結構。',
+    'exp1-b4': '<strong>矽光子夥伴合作：</strong>與國內外頂尖矽光子公司（PIC）合作，共同開發、最適化及認證先進封裝製程與元件結構。',
     'exp1-b5': '<strong>封裝結構可行性評估：</strong>評估 COF/COG/Wire bonding 產品結構可行性；審查 IC Pad 設計與 Bumping 製程限制的相容性；維護已認證產品的 Control Plan。',
     'cust-logo-label': '客戶夥伴品牌',
     'siph-infograph-title': '矽光子是什麼，為何重要',
